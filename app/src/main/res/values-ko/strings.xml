@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudSheet</string>
+    <string name="shortcut_new_room_short">새 공간</string>
+    <string name="shortcut_new_room_long">새 석고보드 공간</string>
+    <string name="shortcut_metal_stud_short">스틸 스터드</string>
+    <string name="shortcut_metal_stud_long">경량 철골 벽체</string>
+    <string name="shortcut_mud_check_short">퍼티 확인</string>
+    <string name="shortcut_mud_check_long">퍼티 및 테이프 확인</string>
+    <string name="widget_description">활성 작업의 석고보드 매수, 퍼티 용량, 스터드 수량을 표시합니다.</string>
+</resources>

@@ -1,0 +1,1 @@
+StudSheet calcula chapas de drywall (4x8 a 4x12), massa corrida USG nível 1-5, fita, cantoneiras, parafusos e estrutura steel frame ou madeira offline. Inclui grade interativa de elevação de parede para portas e janelas, exportação CSV, widget e extrator de planta com IA Pro.

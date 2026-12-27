@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudSheet</string>
+    <string name="shortcut_new_room_short">Nuova stanza</string>
+    <string name="shortcut_new_room_long">Nuova stanza cartongesso</string>
+    <string name="shortcut_metal_stud_short">Montanti</string>
+    <string name="shortcut_metal_stud_long">Parete con profili metallo</string>
+    <string name="shortcut_mud_check_short">Stucco</string>
+    <string name="shortcut_mud_check_long">Controllo stucco e nastro</string>
+    <string name="widget_description">Lastre, stucco e montanti in tempo reale per il cantiere attivo.</string>
+</resources>

@@ -1,0 +1,1 @@
+Erstveröffentlichung StudSheet v1.0.0: Offline-Trockenbau- und Ständerwerks-Kalkulator mit interaktivem Raster, CSV und PDF-Angebot.

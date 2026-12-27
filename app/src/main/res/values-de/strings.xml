@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudSheet</string>
+    <string name="shortcut_new_room_short">Neuer Raum</string>
+    <string name="shortcut_new_room_long">Neuer Trockenbau-Raum</string>
+    <string name="shortcut_metal_stud_short">Metallprofil</string>
+    <string name="shortcut_metal_stud_long">Metallständerwand</string>
+    <string name="shortcut_mud_check_short">Spachtel</string>
+    <string name="shortcut_mud_check_long">Spachtel &amp; Band prüfen</string>
+    <string name="widget_description">Gipskartonplatten, Spachtelmasse und Ständer live für Ihr Projekt.</string>
+</resources>

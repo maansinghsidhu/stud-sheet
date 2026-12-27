@@ -1,0 +1,1 @@
+Lanzamiento inicial de StudSheet v1.0.0: cálculo offline de placas, masilla USG, montantes metálicos/madera, lienzo interactivo, CSV y propuestas PDF.

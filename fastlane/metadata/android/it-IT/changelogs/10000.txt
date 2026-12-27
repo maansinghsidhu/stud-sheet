@@ -1,0 +1,1 @@
+Prima versione StudSheet v1.0.0: computo offline cartongesso, stucco USG, montanti legno/acciaio, griglia interattiva e PDF.

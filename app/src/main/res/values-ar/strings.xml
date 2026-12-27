@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudSheet</string>
+    <string name="shortcut_new_room_short">غرفة جديدة</string>
+    <string name="shortcut_new_room_long">غرفة جبس بورد جديدة</string>
+    <string name="shortcut_metal_stud_short">قواطع معدن</string>
+    <string name="shortcut_metal_stud_long">جدار بقواطع معدنية</string>
+    <string name="shortcut_mud_check_short">فحص المعجون</string>
+    <string name="shortcut_mud_check_long">فحص المعجون والشريط</string>
+    <string name="widget_description">أعداد ألواح الجبس والمعجون والقواطع مباشرة للمشروع النشط.</string>
+</resources>

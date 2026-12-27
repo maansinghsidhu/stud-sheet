@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudSheet</string>
+    <string name="shortcut_new_room_short">Yeni Oda</string>
+    <string name="shortcut_new_room_long">Yeni Alçıpan Odası</string>
+    <string name="shortcut_metal_stud_short">Metal Profil</string>
+    <string name="shortcut_metal_stud_long">Metal İskelet Duvar</string>
+    <string name="shortcut_mud_check_short">Derz Kontrol</string>
+    <string name="shortcut_mud_check_long">Derz Dolgu ve Bant Kontrolü</string>
+    <string name="widget_description">Aktif iş için canlı alçıpan levha, derz dolgu ve profil sayısı.</string>
+</resources>

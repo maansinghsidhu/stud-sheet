@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudSheet</string>
+    <string name="shortcut_new_room_short">新建房间</string>
+    <string name="shortcut_new_room_long">新建石膏板房间</string>
+    <string name="shortcut_metal_stud_short">轻钢龙骨</string>
+    <string name="shortcut_metal_stud_long">轻钢龙骨隔墙</string>
+    <string name="shortcut_mud_check_short">腻子核算</string>
+    <string name="shortcut_mud_check_long">腻子与接缝带核算</string>
+    <string name="widget_description">实时显示当前项目的石膏板张数、腻子用量与龙骨数量。</string>
+</resources>
