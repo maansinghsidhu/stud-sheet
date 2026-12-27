@@ -25,13 +25,13 @@ spotless {
     kotlin {
         target("app/src/**/*.kt")
         targetExclude("**/build/**")
-        ktlint("1.5.0")
+        ktlint("1.5.0").setEditorConfigPath("$rootDir/.editorconfig")
         trimTrailingWhitespace()
         endWithNewline()
     }
     kotlinGradle {
         target("*.kts", "app/*.kts")
-        ktlint("1.5.0")
+        ktlint("1.5.0").setEditorConfigPath("$rootDir/.editorconfig")
         trimTrailingWhitespace()
         endWithNewline()
     }
