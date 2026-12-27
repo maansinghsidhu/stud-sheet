@@ -59,7 +59,7 @@
     <string name="horiz_vs_vert_fmt">Matriks Horisontal vs Vertikal: %1$d Horisontal vs %2$d Vertikal lembar</string>
     <string name="section_openings_fmt">Bukaan Kasar (%1$d)</string>
     <string name="deducted_sqft_fmt">-%1$s kaki persegi dikurangkan</string>
-    <string name="toggle_deduct_all_fmt">Kurangi Semua Bukaan (jika tidak &gt;= %1$s kaki persegi)</string>
+    <string name="toggle_deduct_all_fmt">Kurangi Semua Bukaan (jika tidak &gt;= %1$d kaki persegi)</string>
     <string name="btn_add_door">+ Pintu 3x6\'8\"</string>
     <string name="btn_add_window">+ Jendela 4x4\'</string>
     <string name="cd_remove_opening">Hapus %1$s</string>
@@ -111,7 +111,7 @@
     <string name="btn_pro_required_ai">Pro Diperlukan untuk AI</string>
     <string name="btn_run_sample_blueprint">Jalankan Contoh Denah</string>
     <string name="ai_extracting">Mengekstrak jadwal ruangan...</string>
-    <string name="btn_add_extracted_rooms">Tambah %1$s Ruangan ke Pekerjaan</string>
+    <string name="btn_add_extracted_rooms">Tambah %1$d Ruangan ke Pekerjaan</string>
     <string name="billing_section_title">StudSheet Pro — Google Play Billing</string>
     <string name="billing_best_value_fmt">%1$s • NILAI TERBAIK</string>
     <string name="btn_active">Aktif</string>

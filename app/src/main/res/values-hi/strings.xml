@@ -59,7 +59,7 @@
     <string name="horiz_vs_vert_fmt">क्षैतिज बनाम लंबवत मैट्रिक्स: %1$d क्षैतिज बनाम %2$d लंबवत शीट</string>
     <string name="section_openings_fmt">रफ ओपनिंग्स (%1$d)</string>
     <string name="deducted_sqft_fmt">-%1$s वर्ग फीट काटा गया</string>
-    <string name="toggle_deduct_all_fmt">सभी ओपनिंग्स काटें (अन्यथा &gt;= %1$s वर्ग फीट)</string>
+    <string name="toggle_deduct_all_fmt">सभी ओपनिंग्स काटें (अन्यथा &gt;= %1$d वर्ग फीट)</string>
     <string name="btn_add_door">+ 3x6\'8\" दरवाजा</string>
     <string name="btn_add_window">+ 4x4\' खिड़की</string>
     <string name="cd_remove_opening">%1$s हटाएं</string>

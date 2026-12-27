@@ -59,7 +59,7 @@
     <string name="horiz_vs_vert_fmt">横贴 vs 竖贴矩阵: 横贴 %1$d 张 vs 竖贴 %2$d 张</string>
     <string name="section_openings_fmt">洞口 (%1$d)</string>
     <string name="deducted_sqft_fmt">-%1$s 平方英尺已扣除</string>
-    <string name="toggle_deduct_all_fmt">扣除所有洞口 (否则 &gt;= %1$s 平方英尺)</string>
+    <string name="toggle_deduct_all_fmt">扣除所有洞口 (否则 &gt;= %1$d 平方英尺)</string>
     <string name="btn_add_door">+ 3x6\'8\" 门</string>
     <string name="btn_add_window">+ 4x4\' 窗</string>
     <string name="cd_remove_opening">移除 %1$s</string>

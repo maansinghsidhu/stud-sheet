@@ -59,7 +59,7 @@
     <string name="horiz_vs_vert_fmt">横貼り vs 縦貼りマトリクス: 横 %1$d枚 vs 縦 %2$d枚</string>
     <string name="section_openings_fmt">開口部 (%1$d)</string>
     <string name="deducted_sqft_fmt">-%1$s 平方フィート控除</string>
-    <string name="toggle_deduct_all_fmt">すべての開口部を控除 (それ以外は &gt;= %1$s 平方フィート)</string>
+    <string name="toggle_deduct_all_fmt">すべての開口部を控除 (それ以外は &gt;= %1$d 平方フィート)</string>
     <string name="btn_add_door">+ 3x6\'8\" ドア</string>
     <string name="btn_add_window">+ 4x4\' 窓</string>
     <string name="cd_remove_opening">%1$s を削除</string>

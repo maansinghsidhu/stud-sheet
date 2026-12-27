@@ -55,11 +55,11 @@
     <string name="toggle_single_wall">Yalnızca Tek Bölme Duvar</string>
     <string name="toggle_include_ceiling">Alçıpan Tavanı Dahil Et</string>
     <string name="section_board_hang">Levha Boyutu ve Montaj Optimizasyonu</string>
-    <string name="waste_allowance_fmt" formatted="false">Fire Payı: %1$s%% (%2$s net + %3$s fire = %4$s levha)</string>
-    <string name="horiz_vs_vert_fmt">Yatay vs Dikey Matris: %1$s yatay vs %2$s dikey levha</string>
+    <string name="waste_allowance_fmt" formatted="false">Fire Payı: %1$d%% (%2$d net + %3$d fire = %4$d levha)</string>
+    <string name="horiz_vs_vert_fmt">Yatay vs Dikey Matris: %1$d yatay vs %2$d dikey levha</string>
     <string name="section_openings_fmt">Tahmini Boşluklar (%1$d)</string>
     <string name="deducted_sqft_fmt">-%1$s fit kare düşüldü</string>
-    <string name="toggle_deduct_all_fmt">Tüm Boşlukları Düş (aksi takdirde &gt;= %1$s fit kare)</string>
+    <string name="toggle_deduct_all_fmt">Tüm Boşlukları Düş (aksi takdirde &gt;= %1$d fit kare)</string>
     <string name="btn_add_door">+ 3x6\'8\" Kapı</string>
     <string name="btn_add_window">+ 4x4\' Pencere</string>
     <string name="cd_remove_opening">%1$s öğesini kaldır</string>
@@ -111,7 +111,7 @@
     <string name="btn_pro_required_ai">Yapay Zeka için Pro Gerekli</string>
     <string name="btn_run_sample_blueprint">Örnek Planı Çalıştır</string>
     <string name="ai_extracting">Oda planı çıkarılıyor...</string>
-    <string name="btn_add_extracted_rooms">İşe %1$s Oda Ekle</string>
+    <string name="btn_add_extracted_rooms">İşe %1$d Oda Ekle</string>
     <string name="billing_section_title">StudSheet Pro — Google Play Faturalandırma</string>
     <string name="billing_best_value_fmt">%1$s • EN İYİ DEĞER</string>
     <string name="btn_active">Aktif</string>

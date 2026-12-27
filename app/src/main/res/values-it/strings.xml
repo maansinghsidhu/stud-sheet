@@ -55,11 +55,11 @@
     <string name="toggle_single_wall">Solo parete divisoria singola</string>
     <string name="toggle_include_ceiling">Includi soffitto in cartongesso</string>
     <string name="section_board_hang">Dimensione lastra e ottimizzazione posa</string>
-    <string name="waste_allowance_fmt" formatted="false">Margine di scarto: %1$s%% (%2$s netto + %3$s scarto = %4$s lastre)</string>
-    <string name="horiz_vs_vert_fmt">Matrice oriz vs vert: %1$s oriz vs %2$s vert lastre</string>
+    <string name="waste_allowance_fmt" formatted="false">Margine di scarto: %1$d%% (%2$d netto + %3$d scarto = %4$d lastre)</string>
+    <string name="horiz_vs_vert_fmt">Matrice oriz vs vert: %1$d oriz vs %2$d vert lastre</string>
     <string name="section_openings_fmt">Aperture stimate (%1$d)</string>
     <string name="deducted_sqft_fmt">-%1$s piedi quadrati detratti</string>
-    <string name="toggle_deduct_all_fmt">Detrai tutte le aperture (altrimenti &gt;= %1$s piedi quadrati)</string>
+    <string name="toggle_deduct_all_fmt">Detrai tutte le aperture (altrimenti &gt;= %1$d piedi quadrati)</string>
     <string name="btn_add_door">+ Porta 3x6\'8\"</string>
     <string name="btn_add_window">+ Finestra 4x4\'</string>
     <string name="cd_remove_opening">Rimuovi %1$s</string>

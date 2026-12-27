@@ -56,10 +56,10 @@
     <string name="toggle_include_ceiling">Incluir teto em drywall</string>
     <string name="section_board_hang">Tamanho da chapa e otimização de montagem</string>
     <string name="waste_allowance_fmt" formatted="false">Margem de perda: %1$d%% (%2$d líquido + %3$d perda = %4$d chapas)</string>
-    <string name="horiz_vs_vert_fmt">Matriz horiz vs vert: %1$s horiz vs %2$s vert chapas</string>
+    <string name="horiz_vs_vert_fmt">Matriz horiz vs vert: %1$d horiz vs %2$d vert chapas</string>
     <string name="section_openings_fmt">Aberturas estimadas (%1$d)</string>
     <string name="deducted_sqft_fmt">-%1$s pés quadrados deduzidos</string>
-    <string name="toggle_deduct_all_fmt">Deduzir todas as aberturas (senão &gt;= %1$s pés quadrados)</string>
+    <string name="toggle_deduct_all_fmt">Deduzir todas as aberturas (senão &gt;= %1$d pés quadrados)</string>
     <string name="btn_add_door">+ Porta 3x6\'8\"</string>
     <string name="btn_add_window">+ Janela 4x4\'</string>
     <string name="cd_remove_opening">Remover %1$s</string>

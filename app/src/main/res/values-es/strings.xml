@@ -56,7 +56,7 @@
     <string name="toggle_include_ceiling">Incluir techo de pladur</string>
     <string name="section_board_hang">Tamaño de placa y optimización de montaje</string>
     <string name="waste_allowance_fmt" formatted="false">Margen de desperdicio: %1$d%% (%2$d neto + %3$d desperdicio = %4$d placas)</string>
-    <string name="horiz_vs_vert_fmt">Matriz horiz vs vert: %1$s horiz frente a %2$s vert placas</string>
+    <string name="horiz_vs_vert_fmt">Matriz horiz vs vert: %1$d horiz frente a %2$d vert placas</string>
     <string name="section_openings_fmt">Huecos estimados (%1$d)</string>
     <string name="deducted_sqft_fmt">-%1$s pies cuadrados deducidos</string>
     <string name="toggle_deduct_all_fmt">Deducir todos los huecos (si no &gt;= %1$d pies cuadrados)</string>

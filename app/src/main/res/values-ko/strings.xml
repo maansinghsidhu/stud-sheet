@@ -59,7 +59,7 @@
     <string name="horiz_vs_vert_fmt">가로 vs 세로 매트릭스: 가로 %1$d장 vs 세로 %2$d장</string>
     <string name="section_openings_fmt">개구부 (%1$d)</string>
     <string name="deducted_sqft_fmt">-%1$s 평방피트 공제됨</string>
-    <string name="toggle_deduct_all_fmt">모든 개구부 공제 (그 외 &gt;= %1$s 평방피트)</string>
+    <string name="toggle_deduct_all_fmt">모든 개구부 공제 (그 외 &gt;= %1$d 평방피트)</string>
     <string name="btn_add_door">+ 3x6\'8\" 문</string>
     <string name="btn_add_window">+ 4x4\' 창문</string>
     <string name="cd_remove_opening">%1$s 제거</string>

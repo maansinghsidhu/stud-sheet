@@ -56,10 +56,10 @@
     <string name="toggle_include_ceiling">تضمين سقف الألواح الجصية</string>
     <string name="section_board_hang">حجم اللوح &amp; تحسين التعليق</string>
     <string name="waste_allowance_fmt" formatted="false">بدل الهدر: %1$d%% (%2$d صافي + %3$d هدر = %4$d لوح)</string>
-    <string name="horiz_vs_vert_fmt">مصفوفة أفقي مقابل عمودي: %1$s أفقي مقابل %2$s عمودي ألواح</string>
+    <string name="horiz_vs_vert_fmt">مصفوفة أفقي مقابل عمودي: %1$d أفقي مقابل %2$d عمودي ألواح</string>
     <string name="section_openings_fmt">الفتحات التقريبية (%1$d)</string>
     <string name="deducted_sqft_fmt">-%1$s قدم مربع مخصوم</string>
-    <string name="toggle_deduct_all_fmt">خصم جميع الفتحات ( وإلا &gt;= %1$s قدم مربع)</string>
+    <string name="toggle_deduct_all_fmt">خصم جميع الفتحات ( وإلا &gt;= %1$d قدم مربع)</string>
     <string name="btn_add_door">+ باب 3x6\'8\"</string>
     <string name="btn_add_window">+ نافذة 4x4\'</string>
     <string name="cd_remove_opening">إزالة %1$s</string>

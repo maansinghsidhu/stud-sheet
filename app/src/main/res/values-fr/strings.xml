@@ -55,11 +55,11 @@
     <string name="toggle_single_wall">Cloison de séparation simple uniquement</string>
     <string name="toggle_include_ceiling">Inclure le plafond en plaques</string>
     <string name="section_board_hang">Taille des plaques &amp; optimisation de pose</string>
-    <string name="waste_allowance_fmt" formatted="false">Marge de chute : %1$s%% (%2$s net + %3$s chutes = %4$s plaques)</string>
-    <string name="horiz_vs_vert_fmt">Matrice horiz vs vert : %1$s horiz vs %2$s vert plaques</string>
+    <string name="waste_allowance_fmt" formatted="false">Marge de chute : %1$d%% (%2$d net + %3$d chutes = %4$d plaques)</string>
+    <string name="horiz_vs_vert_fmt">Matrice horiz vs vert : %1$d horiz vs %2$d vert plaques</string>
     <string name="section_openings_fmt">Ouvertures estimées (%1$d)</string>
     <string name="deducted_sqft_fmt">-%1$s pieds carrés déduits</string>
-    <string name="toggle_deduct_all_fmt">Déduire toutes les ouvertures (sinon &gt;= %1$s pieds carrés)</string>
+    <string name="toggle_deduct_all_fmt">Déduire toutes les ouvertures (sinon &gt;= %1$d pieds carrés)</string>
     <string name="btn_add_door">+ Porte 3x6\'8\"</string>
     <string name="btn_add_window">+ Fenêtre 4x4\'</string>
     <string name="cd_remove_opening">Supprimer %1$s</string>
