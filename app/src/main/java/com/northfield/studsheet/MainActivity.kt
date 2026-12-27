@@ -199,7 +199,7 @@ class MainActivity : ComponentActivity() {
             val pdfFile = viewModel.exportBidPdf() ?: return@launch
             val uri = FileProvider.getUriForFile(
                 this@MainActivity,
-                "${packageName}.fileprovider",
+                "$packageName.fileprovider",
                 pdfFile,
             )
             val shareIntent = Intent(Intent.ACTION_SEND).apply {

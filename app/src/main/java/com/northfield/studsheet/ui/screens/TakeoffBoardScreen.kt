@@ -295,7 +295,13 @@ private fun RoomOptionSwitches(
                 onUpdateRoom {
                     it.copy(
                         isSingleWallOnly = single,
-                        widthFt = if (single) 0.0 else if (it.widthFt < 1.0) 10.0 else it.widthFt,
+                        widthFt = if (single) {
+                            0.0
+                        } else if (it.widthFt < 1.0) {
+                            10.0
+                        } else {
+                            it.widthFt
+                        },
                         includeCeiling = if (single) false else it.includeCeiling,
                     )
                 }

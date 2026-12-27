@@ -15,7 +15,13 @@ object FramingCalculator {
     ): FramingResult {
         val linearFt = wallLinearFt.coerceAtLeast(0.0)
         val spacingIn = room.studSpacing.inches.toDouble()
-        val cornerExtras = if (room.isSingleWallOnly) 0 else if (room.framingMaterial.isSteel) 4 else 8
+        val cornerExtras = if (room.isSingleWallOnly) {
+            0
+        } else if (room.framingMaterial.isSteel) {
+            4
+        } else {
+            8
+        }
 
         val commonStuds = if (linearFt > 0.0) {
             ceil((linearFt * INCHES_PER_FOOT) / spacingIn).toInt() + 1 + cornerExtras
