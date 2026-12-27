@@ -24,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -32,6 +33,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.style.TextOverflow
 import com.northfield.studsheet.WorkbenchTab
 import com.northfield.studsheet.WorkbenchUiState
 import com.northfield.studsheet.ui.components.JobSwitcherDialog
@@ -45,7 +47,7 @@ fun StudSheetWorkbenchApp(
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
-    var showJobDialog by remember { mutableStateOf(false) }
+    var showJobDialog by rememberSaveable { mutableStateOf(false) }
     val isExpandedWidth = LocalConfiguration.current.screenWidthDp >= 720
 
     LaunchedEffect(uiState.statusBanner) {
@@ -160,7 +162,13 @@ private fun WorkbenchBottomBar(
                 selected = activeTab == tab,
                 onClick = { onSelectTab(tab) },
                 icon = { Icon(iconForTab(tab), contentDescription = tab.label) },
-                label = { Text(tab.label, maxLines = 1) },
+                label = {
+                    Text(
+                        text = tab.label,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
                 modifier = Modifier.testTag("nav_tab_${tab.name}"),
             )
         }

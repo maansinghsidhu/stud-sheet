@@ -30,7 +30,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -62,7 +62,7 @@ fun ProAndSyncScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    var showPriceBookDialog by remember { mutableStateOf(false) }
+    var showPriceBookDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -386,16 +386,23 @@ private fun PriceBookEditorDialog(
     onSave: (MaterialPriceBook) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var sheetPrice by remember { mutableStateOf(String.format(Locale.US, "%.2f", initial.pricePerSheet)) }
-    var mudPrice by remember { mutableStateOf(String.format(Locale.US, "%.2f", initial.pricePerMudBucket45Gal)) }
-    var woodStudPrice by remember { mutableStateOf(String.format(Locale.US, "%.2f", initial.pricePerWoodStud)) }
-    var steelStudPrice by remember { mutableStateOf(String.format(Locale.US, "%.2f", initial.pricePerSteelStud)) }
+    var sheetPrice by rememberSaveable { mutableStateOf(String.format(Locale.US, "%.2f", initial.pricePerSheet)) }
+    var mudPrice by rememberSaveable {
+        mutableStateOf(String.format(Locale.US, "%.2f", initial.pricePerMudBucket45Gal))
+    }
+    var woodStudPrice by rememberSaveable { mutableStateOf(String.format(Locale.US, "%.2f", initial.pricePerWoodStud)) }
+    var steelStudPrice by rememberSaveable {
+        mutableStateOf(String.format(Locale.US, "%.2f", initial.pricePerSteelStud))
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Custom Supply House Prices") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 PriceField("Drywall Sheet ($)", sheetPrice) { sheetPrice = it }
                 PriceField("4.5 Gal Mud Bucket ($)", mudPrice) { mudPrice = it }
                 PriceField("Wood Stud ($)", woodStudPrice) { woodStudPrice = it }

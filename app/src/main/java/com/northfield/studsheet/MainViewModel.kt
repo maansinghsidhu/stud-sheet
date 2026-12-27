@@ -3,9 +3,12 @@ package com.northfield.studsheet
 import android.app.Activity
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import com.northfield.studsheet.data.billing.BillingPlan
 import com.northfield.studsheet.data.billing.EntitlementRepository
 import com.northfield.studsheet.data.billing.EntitlementState
@@ -75,6 +78,7 @@ data class WorkbenchUiState(
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainViewModel(
     private val appContext: Context,
+    private val savedStateHandle: SavedStateHandle,
     private val repository: StudSheetRepository,
     private val preferences: StudSheetPreferences,
     private val entitlementRepository: EntitlementRepository,
@@ -82,7 +86,14 @@ class MainViewModel(
     private val cloudSyncRepository: CloudSyncRepository,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(WorkbenchUiState())
+    private val _uiState = MutableStateFlow(
+        WorkbenchUiState(
+            activeTab = runCatching {
+                WorkbenchTab.valueOf(savedStateHandle.get<String>(KEY_ACTIVE_TAB).orEmpty())
+            }.getOrDefault(WorkbenchTab.TAKEOFF),
+            selectedRoomId = savedStateHandle.get<String>(KEY_SELECTED_ROOM_ID).orEmpty(),
+        ),
+    )
     val uiState: StateFlow<WorkbenchUiState> = _uiState.asStateFlow()
 
     private val activeJobIdFlow = MutableStateFlow("")
@@ -127,6 +138,7 @@ class MainViewModel(
                 _uiState.update { state ->
                     val validSelected = rooms.firstOrNull { it.id == state.selectedRoomId }?.id
                         ?: rooms.firstOrNull()?.id.orEmpty()
+                    savedStateHandle[KEY_SELECTED_ROOM_ID] = validSelected
                     state.copy(
                         isLoading = false,
                         jobs = jobs,
@@ -159,6 +171,7 @@ class MainViewModel(
     }
 
     fun selectTab(tab: WorkbenchTab) {
+        savedStateHandle[KEY_ACTIVE_TAB] = tab.name
         _uiState.update { it.copy(activeTab = tab) }
     }
 
@@ -196,6 +209,7 @@ class MainViewModel(
     }
 
     fun selectRoom(roomId: String) {
+        savedStateHandle[KEY_SELECTED_ROOM_ID] = roomId
         _uiState.update { it.copy(selectedRoomId = roomId) }
     }
 
@@ -490,13 +504,19 @@ class MainViewModel(
         const val ACTION_NEW_ROOM = "com.northfield.studsheet.ACTION_NEW_ROOM"
         const val ACTION_METAL_STUD = "com.northfield.studsheet.ACTION_METAL_STUD"
         const val ACTION_MUD_CHECK = "com.northfield.studsheet.ACTION_MUD_CHECK"
+        private const val KEY_ACTIVE_TAB = "active_tab"
+        private const val KEY_SELECTED_ROOM_ID = "selected_room_id"
 
         fun factory(app: StudSheetApp): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
-                override fun <T : ViewModel> create(modelClass: Class<T>): T =
+                override fun <T : ViewModel> create(
+                    modelClass: Class<T>,
+                    extras: CreationExtras,
+                ): T =
                     MainViewModel(
                         appContext = app.applicationContext,
+                        savedStateHandle = extras.createSavedStateHandle(),
                         repository = app.repository,
                         preferences = app.preferences,
                         entitlementRepository = app.entitlementRepository,

@@ -1,0 +1,37 @@
+appId: com.northfield.studsheet
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "metric_total_studs"
+- tapOn:
+    id: "nav_tab_FRAMING"
+- scrollUntilVisible:
+    element:
+      id: "framing_material_STEEL_358_25GA"
+    direction: DOWN
+- tapOn:
+    id: "framing_material_STEEL_358_25GA"
+- scrollUntilVisible:
+    element:
+      id: "framing_spacing_OC_24"
+    direction: DOWN
+- tapOn:
+    id: "framing_spacing_OC_24"
+- tapOn:
+    id: "nav_tab_TAKEOFF"
+- scrollUntilVisible:
+    element:
+      id: "add_opening_window_btn"
+    direction: DOWN
+- tapOn:
+    id: "add_opening_window_btn"
+- tapOn:
+    id: "nav_tab_FINISH"
+- scrollUntilVisible:
+    element:
+      id: "finish_level_5"
+    direction: DOWN
+- tapOn:
+    id: "finish_level_5"
+- takeScreenshot: "maestro-artifacts/02-stud-wall-opening-deduct"

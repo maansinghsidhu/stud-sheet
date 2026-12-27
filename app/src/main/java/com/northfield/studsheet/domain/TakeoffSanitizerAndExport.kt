@@ -17,7 +17,7 @@ object TakeoffSanitizerAndExport {
     }
 
     fun sanitizeCsvCell(raw: String): String {
-        val normalized = raw.replace("\r\n", " ").replace('\n', ' ')
+        val normalized = raw.replace("\r\n", " ").replace('\n', ' ').replace('\r', ' ')
         val firstNonSpace = normalized.trimStart().firstOrNull()
         val firstRaw = normalized.firstOrNull()
         val needsPrefix = (firstRaw != null && firstRaw in FORMULA_PREFIXES) ||
