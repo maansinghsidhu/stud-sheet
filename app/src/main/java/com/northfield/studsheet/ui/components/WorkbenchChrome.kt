@@ -96,39 +96,43 @@ fun WorkbenchSummaryHeader(
             }
 
             Spacer(Modifier.height(10.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                MatrixMetricTile(
-                    label = "SHEETS",
-                    value = "${summary?.totalSheets ?: 0}",
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("metric_total_sheets"),
-                )
-                MatrixMetricTile(
-                    label = "MUD GAL",
-                    value = String.format(Locale.US, "%.1f", summary?.totalMudGallons ?: 0.0),
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("metric_total_mud"),
-                )
-                MatrixMetricTile(
-                    label = "STUDS",
-                    value = "${summary?.totalStuds ?: 0}",
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("metric_total_studs"),
-                )
-                MatrixMetricTile(
-                    label = "EST COST",
-                    value = "$${String.format(Locale.US, "%.0f", summary?.totalCost?.totalCost ?: 0.0)}",
-                    modifier = Modifier.weight(1f),
-                )
-            }
+            SummaryMetricRow(summary = summary)
         }
+    }
+}
+
+@Composable
+private fun SummaryMetricRow(summary: JobTakeoffSummary?) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        MatrixMetricTile(
+            label = "SHEETS",
+            value = "${summary?.totalSheets ?: 0}",
+            modifier = Modifier
+                .weight(1f)
+                .testTag("metric_total_sheets"),
+        )
+        MatrixMetricTile(
+            label = "MUD GAL",
+            value = String.format(Locale.US, "%.1f", summary?.totalMudGallons ?: 0.0),
+            modifier = Modifier
+                .weight(1f)
+                .testTag("metric_total_mud"),
+        )
+        MatrixMetricTile(
+            label = "STUDS",
+            value = "${summary?.totalStuds ?: 0}",
+            modifier = Modifier
+                .weight(1f)
+                .testTag("metric_total_studs"),
+        )
+        MatrixMetricTile(
+            label = "EST COST",
+            value = "$${String.format(Locale.US, "%.0f", summary?.totalCost?.totalCost ?: 0.0)}",
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 
@@ -181,39 +185,14 @@ fun JobSwitcherDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 jobs.forEach { job ->
-                    val selected = job.id == activeJobId
-                    Surface(
+                    JobListItemCard(
+                        job = job,
+                        selected = job.id == activeJobId,
                         onClick = {
                             onSelectJob(job.id)
                             onDismiss()
                         },
-                        shape = RoundedCornerShape(10.dp),
-                        color = if (selected) {
-                            MaterialTheme.colorScheme.primaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.surfaceVariant
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Column(modifier = Modifier.padding(10.dp)) {
-                            Text(
-                                text = job.name,
-                                style = MaterialTheme.typography.titleSmall,
-                                color = if (selected) {
-                                    MaterialTheme.colorScheme.onPrimaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                            )
-                            if (job.clientName.isNotBlank()) {
-                                Text(
-                                    text = job.clientName,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                    }
+                    )
                 }
 
                 Spacer(Modifier.height(4.dp))
@@ -262,4 +241,41 @@ fun JobSwitcherDialog(
             }
         },
     )
+}
+
+@Composable
+private fun JobListItemCard(
+    job: JobEntity,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(10.dp),
+        color = if (selected) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceVariant
+        },
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(10.dp)) {
+            Text(
+                text = job.name,
+                style = MaterialTheme.typography.titleSmall,
+                color = if (selected) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
+            )
+            if (job.clientName.isNotBlank()) {
+                Text(
+                    text = job.clientName,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
 }

@@ -105,7 +105,11 @@ class MainViewModel(
                 preferences.preferencesFlow,
             ) { jobs, rooms, priceBook, prefs ->
                 QuadState(jobs, rooms, priceBook, prefs)
-            }.collect { (jobs, rooms, priceBook, prefs) ->
+            }.collect { quad ->
+                val jobs = quad.jobs
+                val rooms = quad.rooms
+                val priceBook = quad.priceBook
+                val prefs = quad.prefs
                 val currentJobId = activeJobIdFlow.value.ifBlank { prefs.activeJobId }
                 val job = jobs.firstOrNull { it.id == currentJobId } ?: jobs.firstOrNull()
                 if (job != null && job.id != activeJobIdFlow.value) {

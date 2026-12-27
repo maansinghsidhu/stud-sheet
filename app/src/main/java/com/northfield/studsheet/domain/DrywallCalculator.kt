@@ -35,53 +35,18 @@ object DrywallCalculator {
         val netBoardSqFt = netWallSqFt + ceilingSqFt
 
         val sheet = room.sheetSize
-        val horizontalWallSheets = estimateWallSheets(
-            wallSegments = wallSegmentsFor(length, width, room.isSingleWallOnly),
-            wallHeightFt = height,
-            deductedSqFt = deductedOpeningSqFt,
-            sheet = sheet,
-            orientation = HangOrientation.HORIZONTAL,
-        )
-        val verticalWallSheets = estimateWallSheets(
-            wallSegments = wallSegmentsFor(length, width, room.isSingleWallOnly),
-            wallHeightFt = height,
-            deductedSqFt = deductedOpeningSqFt,
-            sheet = sheet,
-            orientation = HangOrientation.VERTICAL,
-        )
-
+        val wallSegs = wallSegmentsFor(length, width, room.isSingleWallOnly)
+        val horizWall = estimateWallSheets(wallSegs, height, deductedOpeningSqFt, sheet, HangOrientation.HORIZONTAL)
+        val vertWall = estimateWallSheets(wallSegs, height, deductedOpeningSqFt, sheet, HangOrientation.VERTICAL)
         val ceilingRawSheets = if (ceilingSqFt > 0.0) ceil(ceilingSqFt / sheet.areaSqFt).toInt() else 0
-        val horizTotalRaw = horizontalWallSheets + ceilingRawSheets
-        val vertTotalRaw = verticalWallSheets + ceilingRawSheets
 
-        val horizWasteSqFt = (horizTotalRaw * sheet.areaSqFt - netBoardSqFt).coerceAtLeast(0.0)
-        val vertWasteSqFt = (vertTotalRaw * sheet.areaSqFt - netBoardSqFt).coerceAtLeast(0.0)
-
-        val recommended = if (horizTotalRaw <= vertTotalRaw) {
-            HangOrientation.HORIZONTAL
-        } else {
-            HangOrientation.VERTICAL
-        }
-
-        val comparison = OrientationComparison(
-            horizontalSheets = horizTotalRaw,
-            verticalSheets = vertTotalRaw,
-            horizontalWasteSqFt = horizWasteSqFt,
-            verticalWasteSqFt = vertWasteSqFt,
-            recommended = recommended,
-            buttJointReductionNote = buildOrientationNote(height, sheet, recommended),
-        )
-
+        val comparison = buildComparison(horizWall, vertWall, ceilingRawSheets, netBoardSqFt, height, sheet)
         val effectiveOrientation = when (room.hangOrientation) {
-            HangOrientation.AUTO_OPTIMAL -> recommended
+            HangOrientation.AUTO_OPTIMAL -> comparison.recommended
             else -> room.hangOrientation
         }
 
-        val chosenWallRaw = if (effectiveOrientation == HangOrientation.HORIZONTAL) {
-            horizontalWallSheets
-        } else {
-            verticalWallSheets
-        }
+        val chosenWallRaw = if (effectiveOrientation == HangOrientation.HORIZONTAL) horizWall else vertWall
         val rawSheets = chosenWallRaw + ceilingRawSheets
         val totalWithWaste = ceil(rawSheets * (1.0 + wasteRatio)).toInt()
         val wasteSheets = (totalWithWaste - rawSheets).coerceAtLeast(0)
@@ -99,6 +64,31 @@ object DrywallCalculator {
             ceilingSheets = ceilingRawSheets,
             effectiveOrientation = effectiveOrientation,
             comparison = comparison,
+        )
+    }
+
+    private fun buildComparison(
+        horizWallSheets: Int,
+        vertWallSheets: Int,
+        ceilingRawSheets: Int,
+        netBoardSqFt: Double,
+        height: Double,
+        sheet: SheetSize,
+    ): OrientationComparison {
+        val horizTotalRaw = horizWallSheets + ceilingRawSheets
+        val vertTotalRaw = vertWallSheets + ceilingRawSheets
+        val recommended = if (horizTotalRaw <= vertTotalRaw) {
+            HangOrientation.HORIZONTAL
+        } else {
+            HangOrientation.VERTICAL
+        }
+        return OrientationComparison(
+            horizontalSheets = horizTotalRaw,
+            verticalSheets = vertTotalRaw,
+            horizontalWasteSqFt = (horizTotalRaw * sheet.areaSqFt - netBoardSqFt).coerceAtLeast(0.0),
+            verticalWasteSqFt = (vertTotalRaw * sheet.areaSqFt - netBoardSqFt).coerceAtLeast(0.0),
+            recommended = recommended,
+            buttJointReductionNote = buildOrientationNote(height, sheet, recommended),
         )
     }
 

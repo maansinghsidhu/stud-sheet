@@ -104,17 +104,7 @@ fun StudSheetWorkbenchApp(
         },
         bottomBar = {
             if (!isExpandedWidth) {
-                NavigationBar {
-                    WorkbenchTab.entries.forEach { tab ->
-                        NavigationBarItem(
-                            selected = uiState.activeTab == tab,
-                            onClick = { onSelectTab(tab) },
-                            icon = { Icon(iconForTab(tab), contentDescription = tab.label) },
-                            label = { Text(tab.label, maxLines = 1) },
-                            modifier = Modifier.testTag("nav_tab_${tab.name}"),
-                        )
-                    }
-                }
+                WorkbenchBottomBar(activeTab = uiState.activeTab, onSelectTab = onSelectTab)
             }
         },
     ) { innerPadding ->
@@ -124,17 +114,7 @@ fun StudSheetWorkbenchApp(
                 .padding(innerPadding),
         ) {
             if (isExpandedWidth) {
-                NavigationRail {
-                    WorkbenchTab.entries.forEach { tab ->
-                        NavigationRailItem(
-                            selected = uiState.activeTab == tab,
-                            onClick = { onSelectTab(tab) },
-                            icon = { Icon(iconForTab(tab), contentDescription = tab.label) },
-                            label = { Text(tab.label) },
-                            modifier = Modifier.testTag("nav_tab_${tab.name}"),
-                        )
-                    }
-                }
+                WorkbenchSideRail(activeTab = uiState.activeTab, onSelectTab = onSelectTab)
             }
 
             Box(modifier = Modifier.weight(1f)) {
@@ -191,6 +171,42 @@ fun StudSheetWorkbenchApp(
             onDeleteActiveJob = onDeleteActiveJob,
             onDismiss = { showJobDialog = false },
         )
+    }
+}
+
+@Composable
+private fun WorkbenchBottomBar(
+    activeTab: WorkbenchTab,
+    onSelectTab: (WorkbenchTab) -> Unit,
+) {
+    NavigationBar {
+        WorkbenchTab.entries.forEach { tab ->
+            NavigationBarItem(
+                selected = activeTab == tab,
+                onClick = { onSelectTab(tab) },
+                icon = { Icon(iconForTab(tab), contentDescription = tab.label) },
+                label = { Text(tab.label, maxLines = 1) },
+                modifier = Modifier.testTag("nav_tab_${tab.name}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun WorkbenchSideRail(
+    activeTab: WorkbenchTab,
+    onSelectTab: (WorkbenchTab) -> Unit,
+) {
+    NavigationRail {
+        WorkbenchTab.entries.forEach { tab ->
+            NavigationRailItem(
+                selected = activeTab == tab,
+                onClick = { onSelectTab(tab) },
+                icon = { Icon(iconForTab(tab), contentDescription = tab.label) },
+                label = { Text(tab.label) },
+                modifier = Modifier.testTag("nav_tab_${tab.name}"),
+            )
+        }
     }
 }
 

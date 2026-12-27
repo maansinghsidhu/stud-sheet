@@ -219,8 +219,8 @@ class CloudSyncRepository(
     }
 
     private fun tenantAuth(): FirebaseAuth =
-        FirebaseAuth.getInstance().apply {
-            tenantId = BuildConfig.FIREBASE_TENANT_ID
+        FirebaseAuth.getInstance().also { auth ->
+            auth.setTenantId(BuildConfig.FIREBASE_TENANT_ID)
         }
 
     private fun namedFirestore(): FirebaseFirestore =

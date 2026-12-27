@@ -118,34 +118,10 @@ object TakeoffSanitizerAndExport {
         for ((idx, line) in lines.withIndex()) {
             if (parsed.size >= MAX_IMPORT_ROOMS) break
             val cells = splitCsvLine(line)
-            if (idx == 0 && cells.firstOrNull()?.contains("room", ignoreCase = true) == true) {
-                continue
+            val isHeader = idx == 0 && cells.firstOrNull()?.contains("room", ignoreCase = true) == true
+            if (!isHeader) {
+                parseCsvRoomRow(cells, parsed.size + 1)?.let { parsed += it }
             }
-            if (cells.size < 4) continue
-            val name = cells[0].trim().take(60).ifBlank { "Room ${parsed.size + 1}" }
-            val len = cells[1].trim().toDoubleOrNull()?.coerceIn(1.0, 500.0) ?: continue
-            val wid = cells[2].trim().toDoubleOrNull()?.coerceIn(0.0, 500.0) ?: continue
-            val ht = cells[3].trim().toDoubleOrNull()?.coerceIn(4.0, 40.0) ?: continue
-            val doorCount = cells.getOrNull(4)?.trim()?.toIntOrNull()?.coerceIn(0, 12) ?: 1
-            val openings = List(doorCount) { i ->
-                RoughOpening(
-                    id = UUID.randomUUID().toString(),
-                    label = "Door ${i + 1}",
-                    type = OpeningType.DOOR,
-                    widthFt = 3.0,
-                    heightFt = 6.67,
-                    offsetFromLeftFt = 2.0 + (i * 4.5),
-                )
-            }
-            parsed += RoomSpec(
-                id = UUID.randomUUID().toString(),
-                name = name,
-                lengthFt = len,
-                widthFt = wid,
-                ceilingHeightFt = ht,
-                isSingleWallOnly = wid == 0.0,
-                openings = openings,
-            )
         }
 
         return if (parsed.isEmpty()) {
@@ -153,6 +129,37 @@ object TakeoffSanitizerAndExport {
         } else {
             CsvImportResult.Success(parsed)
         }
+    }
+
+    private fun parseCsvRoomRow(
+        cells: List<String>,
+        fallbackIndex: Int,
+    ): RoomSpec? {
+        if (cells.size < 4) return null
+        val len = cells[1].trim().toDoubleOrNull()?.coerceIn(1.0, 500.0) ?: return null
+        val wid = cells[2].trim().toDoubleOrNull()?.coerceIn(0.0, 500.0) ?: return null
+        val ht = cells[3].trim().toDoubleOrNull()?.coerceIn(4.0, 40.0) ?: return null
+        val name = cells[0].trim().take(60).ifBlank { "Room $fallbackIndex" }
+        val doorCount = cells.getOrNull(4)?.trim()?.toIntOrNull()?.coerceIn(0, 12) ?: 1
+        val openings = List(doorCount) { i ->
+            RoughOpening(
+                id = UUID.randomUUID().toString(),
+                label = "Door ${i + 1}",
+                type = OpeningType.DOOR,
+                widthFt = 3.0,
+                heightFt = 6.67,
+                offsetFromLeftFt = 2.0 + (i * 4.5),
+            )
+        }
+        return RoomSpec(
+            id = UUID.randomUUID().toString(),
+            name = name,
+            lengthFt = len,
+            widthFt = wid,
+            ceilingHeightFt = ht,
+            isSingleWallOnly = wid == 0.0,
+            openings = openings,
+        )
     }
 
     fun encodeBackup(payload: JobBackupPayload): String = jsonCodec.encodeToString(payload)

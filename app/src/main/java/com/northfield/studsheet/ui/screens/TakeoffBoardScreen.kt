@@ -178,15 +178,6 @@ private fun RoomDimensionsCard(
     onDeleteRoom: () -> Unit,
 ) {
     var nameText by remember(room.id, room.name) { mutableStateOf(room.name) }
-    var lengthText by remember(room.id, room.lengthFt) {
-        mutableStateOf(formatCleanNumber(room.lengthFt))
-    }
-    var widthText by remember(room.id, room.widthFt) {
-        mutableStateOf(formatCleanNumber(room.widthFt))
-    }
-    var heightText by remember(room.id, room.ceilingHeightFt) {
-        mutableStateOf(formatCleanNumber(room.ceilingHeightFt))
-    }
 
     Surface(
         shape = RoundedCornerShape(16.dp),
@@ -225,81 +216,106 @@ private fun RoomDimensionsCard(
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                DimensionField(
-                    value = lengthText,
-                    label = "Length (ft)",
-                    tag = "room_length_input",
-                    modifier = Modifier.weight(1f),
-                ) { next ->
-                    lengthText = next
-                    next.toDoubleOrNull()?.let { v ->
-                        onUpdateRoom { it.copy(lengthFt = v.coerceIn(1.0, 500.0)) }
-                    }
-                }
-                DimensionField(
-                    value = widthText,
-                    label = if (room.isSingleWallOnly) "Width (off)" else "Width (ft)",
-                    tag = "room_width_input",
-                    enabled = !room.isSingleWallOnly,
-                    modifier = Modifier.weight(1f),
-                ) { next ->
-                    widthText = next
-                    next.toDoubleOrNull()?.let { v ->
-                        onUpdateRoom { it.copy(widthFt = v.coerceIn(1.0, 500.0)) }
-                    }
-                }
-                DimensionField(
-                    value = heightText,
-                    label = "Ceiling (ft)",
-                    tag = "room_height_input",
-                    modifier = Modifier.weight(1f),
-                ) { next ->
-                    heightText = next
-                    next.toDoubleOrNull()?.let { v ->
-                        onUpdateRoom { it.copy(ceilingHeightFt = v.coerceIn(4.0, 40.0)) }
-                    }
-                }
-            }
+            RoomDimensionFieldsRow(room = room, onUpdateRoom = onUpdateRoom)
+            RoomOptionSwitches(room = room, onUpdateRoom = onUpdateRoom)
+        }
+    }
+}
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text("Single Partition Wall Only", style = MaterialTheme.typography.bodyMedium)
-                Switch(
-                    checked = room.isSingleWallOnly,
-                    onCheckedChange = { single ->
-                        onUpdateRoom {
-                            it.copy(
-                                isSingleWallOnly = single,
-                                widthFt = if (single) 0.0 else if (it.widthFt < 1.0) 10.0 else it.widthFt,
-                                includeCeiling = if (single) false else it.includeCeiling,
-                            )
-                        }
-                    },
-                )
-            }
+@Composable
+private fun RoomDimensionFieldsRow(
+    room: RoomSpec,
+    onUpdateRoom: ((RoomSpec) -> RoomSpec) -> Unit,
+) {
+    var lengthText by remember(room.id, room.lengthFt) {
+        mutableStateOf(formatCleanNumber(room.lengthFt))
+    }
+    var widthText by remember(room.id, room.widthFt) {
+        mutableStateOf(formatCleanNumber(room.widthFt))
+    }
+    var heightText by remember(room.id, room.ceilingHeightFt) {
+        mutableStateOf(formatCleanNumber(room.ceilingHeightFt))
+    }
 
-            if (!room.isSingleWallOnly) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text("Include Drywall Ceiling", style = MaterialTheme.typography.bodyMedium)
-                    Switch(
-                        checked = room.includeCeiling,
-                        onCheckedChange = { inc ->
-                            onUpdateRoom { it.copy(includeCeiling = inc) }
-                        },
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        DimensionField(
+            value = lengthText,
+            label = "Length (ft)",
+            tag = "room_length_input",
+            modifier = Modifier.weight(1f),
+        ) { next ->
+            lengthText = next
+            next.toDoubleOrNull()?.let { v ->
+                onUpdateRoom { it.copy(lengthFt = v.coerceIn(1.0, 500.0)) }
+            }
+        }
+        DimensionField(
+            value = widthText,
+            label = if (room.isSingleWallOnly) "Width (off)" else "Width (ft)",
+            tag = "room_width_input",
+            enabled = !room.isSingleWallOnly,
+            modifier = Modifier.weight(1f),
+        ) { next ->
+            widthText = next
+            next.toDoubleOrNull()?.let { v ->
+                onUpdateRoom { it.copy(widthFt = v.coerceIn(1.0, 500.0)) }
+            }
+        }
+        DimensionField(
+            value = heightText,
+            label = "Ceiling (ft)",
+            tag = "room_height_input",
+            modifier = Modifier.weight(1f),
+        ) { next ->
+            heightText = next
+            next.toDoubleOrNull()?.let { v ->
+                onUpdateRoom { it.copy(ceilingHeightFt = v.coerceIn(4.0, 40.0)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RoomOptionSwitches(
+    room: RoomSpec,
+    onUpdateRoom: ((RoomSpec) -> RoomSpec) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("Single Partition Wall Only", style = MaterialTheme.typography.bodyMedium)
+        Switch(
+            checked = room.isSingleWallOnly,
+            onCheckedChange = { single ->
+                onUpdateRoom {
+                    it.copy(
+                        isSingleWallOnly = single,
+                        widthFt = if (single) 0.0 else if (it.widthFt < 1.0) 10.0 else it.widthFt,
+                        includeCeiling = if (single) false else it.includeCeiling,
                     )
                 }
-            }
+            },
+        )
+    }
+
+    if (!room.isSingleWallOnly) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("Include Drywall Ceiling", style = MaterialTheme.typography.bodyMedium)
+            Switch(
+                checked = room.includeCeiling,
+                onCheckedChange = { inc ->
+                    onUpdateRoom { it.copy(includeCeiling = inc) }
+                },
+            )
         }
     }
 }
@@ -480,34 +496,47 @@ private fun OpeningsListCard(
             }
 
             room.openings.forEach { op ->
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(op.label, style = MaterialTheme.typography.titleSmall)
-                            Text(
-                                text = "${formatCleanNumber(op.widthFt)}' x ${formatCleanNumber(op.heightFt)}' " +
-                                    "(${String.format(Locale.US, "%.1f", op.areaSqFt)} sq ft)",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        IconButton(onClick = { onRemoveOpening(op.id) }) {
-                            Icon(
-                                Icons.Outlined.DeleteOutline,
-                                contentDescription = "Remove ${op.label}",
-                                tint = MaterialTheme.colorScheme.error,
-                            )
-                        }
-                    }
-                }
+                OpeningRowItem(
+                    label = op.label,
+                    dimensionsText = "${formatCleanNumber(op.widthFt)}' x ${formatCleanNumber(op.heightFt)}' " +
+                        "(${String.format(Locale.US, "%.1f", op.areaSqFt)} sq ft)",
+                    onRemove = { onRemoveOpening(op.id) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun OpeningRowItem(
+    label: String,
+    dimensionsText: String,
+    onRemove: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(10.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(label, style = MaterialTheme.typography.titleSmall)
+                Text(
+                    text = dimensionsText,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            IconButton(onClick = onRemove) {
+                Icon(
+                    Icons.Outlined.DeleteOutline,
+                    contentDescription = "Remove $label",
+                    tint = MaterialTheme.colorScheme.error,
+                )
             }
         }
     }

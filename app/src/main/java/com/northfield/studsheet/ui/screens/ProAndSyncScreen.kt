@@ -227,36 +227,13 @@ private fun ProBillingSection(
 
             BillingPlan.entries.forEach { plan ->
                 val price = ent.planPrices[plan.productId] ?: plan.fallbackPrice
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = if (plan.isBestValue) {
-                        MaterialTheme.colorScheme.secondaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.surfaceVariant
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(12.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = if (plan.isBestValue) "${plan.title} • BEST VALUE" else plan.title,
-                                style = MaterialTheme.typography.titleSmall,
-                            )
-                            Text(text = price, style = TabularMetricMedium)
-                        }
-                        Button(
-                            onClick = { activity?.let { onLaunchPurchase(it, plan) } },
-                            enabled = activity != null && !ent.isPro,
-                            modifier = Modifier.testTag("buy_${plan.productId}"),
-                        ) {
-                            Text(if (ent.isPro) "Active" else "Select")
-                        }
-                    }
-                }
+                BillingPlanRowCard(
+                    plan = plan,
+                    price = price,
+                    isPro = ent.isPro,
+                    onSelect = { activity?.let { onLaunchPurchase(it, plan) } },
+                    enabled = activity != null && !ent.isPro,
+                )
             }
 
             OutlinedButton(
@@ -286,6 +263,46 @@ private fun ProBillingSection(
                         modifier = Modifier.testTag("debug_pro_preview_switch"),
                     )
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BillingPlanRowCard(
+    plan: BillingPlan,
+    price: String,
+    isPro: Boolean,
+    enabled: Boolean,
+    onSelect: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = if (plan.isBestValue) {
+            MaterialTheme.colorScheme.secondaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceVariant
+        },
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = if (plan.isBestValue) "${plan.title} • BEST VALUE" else plan.title,
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(text = price, style = TabularMetricMedium)
+            }
+            Button(
+                onClick = onSelect,
+                enabled = enabled,
+                modifier = Modifier.testTag("buy_${plan.productId}"),
+            ) {
+                Text(if (isPro) "Active" else "Select")
             }
         }
     }

@@ -68,6 +68,23 @@ class StudSheetRepository(
                 updatedAtEpochMs = now,
             ),
         )
+        val starterEntities = buildStarterRooms().mapIndexed { idx, spec ->
+            roomToEntity(starterJobId, spec, idx, now)
+        }
+        db.roomDao().upsertAll(starterEntities)
+        db.priceBookDao().upsert(
+            PriceBookEntity(
+                id = "default",
+                name = "Standard Supply House",
+                json = json.encodeToString(MaterialPriceBook()),
+                updatedAtEpochMs = now,
+            ),
+        )
+        preferences.setActiveJobId(starterJobId)
+        return starterJobId
+    }
+
+    private fun buildStarterRooms(): List<RoomSpec> {
         val livingRoom = RoomSpec(
             id = "room-main-living",
             name = "Main Living Room",
@@ -82,23 +99,8 @@ class StudSheetRepository(
             studSpacing = StudSpacing.OC_16,
             topPlateMode = TopPlateMode.DOUBLE_TOP_PLATE,
             openings = listOf(
-                RoughOpening(
-                    id = "op-entry-door",
-                    label = "Entry Door",
-                    type = OpeningType.DOOR,
-                    widthFt = 3.0,
-                    heightFt = 6.67,
-                    offsetFromLeftFt = 2.0,
-                ),
-                RoughOpening(
-                    id = "op-egress-win",
-                    label = "Egress Window",
-                    type = OpeningType.WINDOW,
-                    widthFt = 4.0,
-                    heightFt = 4.0,
-                    sillHeightFt = 3.0,
-                    offsetFromLeftFt = 8.5,
-                ),
+                RoughOpening("op-entry-door", "Entry Door", OpeningType.DOOR, 3.0, 6.67, offsetFromLeftFt = 2.0),
+                RoughOpening("op-egress-win", "Egress Window", OpeningType.WINDOW, 4.0, 4.0, 3.0, 8.5),
             ),
         )
         val partitionWall = RoomSpec(
@@ -117,32 +119,10 @@ class StudSheetRepository(
             studSpacing = StudSpacing.OC_16,
             topPlateMode = TopPlateMode.STEEL_TOP_TRACK,
             openings = listOf(
-                RoughOpening(
-                    id = "op-hall-door",
-                    label = "36\" Pass Door",
-                    type = OpeningType.DOOR,
-                    widthFt = 3.0,
-                    heightFt = 6.67,
-                    offsetFromLeftFt = 4.0,
-                ),
+                RoughOpening("op-hall-door", "36\" Pass Door", OpeningType.DOOR, 3.0, 6.67, offsetFromLeftFt = 4.0),
             ),
         )
-        db.roomDao().upsertAll(
-            listOf(
-                roomToEntity(starterJobId, livingRoom, 0, now),
-                roomToEntity(starterJobId, partitionWall, 1, now),
-            ),
-        )
-        db.priceBookDao().upsert(
-            PriceBookEntity(
-                id = "default",
-                name = "Standard Supply House",
-                json = json.encodeToString(MaterialPriceBook()),
-                updatedAtEpochMs = now,
-            ),
-        )
-        preferences.setActiveJobId(starterJobId)
-        return starterJobId
+        return listOf(livingRoom, partitionWall)
     }
 
     suspend fun createJob(

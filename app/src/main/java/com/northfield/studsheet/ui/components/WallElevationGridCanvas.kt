@@ -31,6 +31,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -45,11 +46,21 @@ import com.northfield.studsheet.domain.RoomSpec
 import com.northfield.studsheet.domain.RoughOpening
 import kotlin.math.ceil
 
-enum class CanvasTapMode(val label: String) {
+private enum class CanvasTapMode(val label: String) {
     INSPECT("Inspect / Remove"),
     PLACE_DOOR("+ Door (3x6'8\")"),
     PLACE_WINDOW("+ Window (4x4')"),
 }
+
+private data class CanvasGeometry(
+    val left: Float,
+    val top: Float,
+    val drawW: Float,
+    val drawH: Float,
+    val scale: Float,
+    val wallLenFt: Float,
+    val wallHtFt: Float,
+)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -76,10 +87,7 @@ fun WallElevationGridSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Wall Elevation & Sheet Grid",
-                        style = MaterialTheme.typography.titleMedium,
-                    )
+                    Text("Wall Elevation & Sheet Grid", style = MaterialTheme.typography.titleMedium)
                     Text(
                         text = "${room.lengthFt.toInt()}' W x ${room.ceilingHeightFt.toInt()}' H • " +
                             "${room.sheetSize.label} (${effectiveOrientation.label}) • ${room.studSpacing.label}",
@@ -131,7 +139,7 @@ fun WallElevationGridSection(
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Tap the wall grid above to place doors/windows or tap an opening in Inspect mode to remove it.",
+                text = "Tap the wall grid above to place doors/windows or tap an opening in Inspect mode to remove.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -146,14 +154,7 @@ private fun WallElevationGridCanvas(
     onCanvasTapFt: (Double) -> Unit,
 ) {
     val gridBg = Color(0xFF0E1726)
-    val gridLine = Color(0xFF1F334D)
-    val studLineColor = Color(0xFF3E638E)
-    val sheetSeamColor = Color(0xFF6FA8FF)
-    val plateColor = Color(0xFFE67E22)
-    val doorColor = Color(0xFF4FD1B8)
-    val windowColor = Color(0xFFFFB74D)
     val borderColor = MaterialTheme.colorScheme.outline
-
     val wallLenFt = room.lengthFt.coerceIn(4.0, 120.0).toFloat()
     val wallHtFt = room.ceilingHeightFt.coerceIn(6.0, 24.0).toFloat()
 
@@ -177,119 +178,138 @@ private fun WallElevationGridCanvas(
             },
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
-            val pad = 28f
-            val availW = (size.width - pad * 2f).coerceAtLeast(1f)
-            val availH = (size.height - pad * 2f).coerceAtLeast(1f)
-            val scale = minOf(availW / wallLenFt, availH / wallHtFt)
-            val drawW = wallLenFt * scale
-            val drawH = wallHtFt * scale
-            val left = (size.width - drawW) / 2f
-            val top = (size.height - drawH) / 2f
+            val geom = computeCanvasGeometry(size.width, size.height, wallLenFt, wallHtFt)
+            drawBlueprintGridAndStuds(geom, room.studSpacing.inches / 12f)
+            drawDrywallSheetSeams(geom, room, effectiveOrientation)
+            drawPlatesAndOpenings(geom, room.openings)
+        }
+    }
+}
 
-            // 1. Blueprint 2ft background grid
-            var gx = 0f
-            while (gx <= wallLenFt + 0.01f) {
-                val x = left + gx * scale
-                drawLine(gridLine, Offset(x, top), Offset(x, top + drawH), strokeWidth = 1f)
-                gx += 2f
-            }
-            var gy = 0f
-            while (gy <= wallHtFt + 0.01f) {
-                val y = top + gy * scale
-                drawLine(gridLine, Offset(left, y), Offset(left + drawW, y), strokeWidth = 1f)
-                gy += 2f
-            }
+private fun computeCanvasGeometry(
+    width: Float,
+    height: Float,
+    wallLenFt: Float,
+    wallHtFt: Float,
+): CanvasGeometry {
+    val pad = 28f
+    val availW = (width - pad * 2f).coerceAtLeast(1f)
+    val availH = (height - pad * 2f).coerceAtLeast(1f)
+    val scale = minOf(availW / wallLenFt, availH / wallHtFt)
+    val drawW = wallLenFt * scale
+    val drawH = wallHtFt * scale
+    return CanvasGeometry(
+        left = (width - drawW) / 2f,
+        top = (height - drawH) / 2f,
+        drawW = drawW,
+        drawH = drawH,
+        scale = scale,
+        wallLenFt = wallLenFt,
+        wallHtFt = wallHtFt,
+    )
+}
 
-            // 2. Stud bay lines (16" or 24" O.C.)
-            val studStepFt = room.studSpacing.inches / 12f
-            var sx = 0f
-            while (sx <= wallLenFt + 0.01f) {
-                val x = left + (sx.coerceAtMost(wallLenFt)) * scale
-                drawLine(
-                    color = studLineColor,
-                    start = Offset(x, top),
-                    end = Offset(x, top + drawH),
-                    strokeWidth = 1.6f,
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)),
-                )
-                sx += studStepFt
-            }
+private fun DrawScope.drawBlueprintGridAndStuds(
+    geom: CanvasGeometry,
+    studStepFt: Float,
+) {
+    val gridLine = Color(0xFF1F334D)
+    val studLineColor = Color(0xFF3E638E)
 
-            // 3. Staggered drywall sheet seams
-            val sheetW = room.sheetSize.widthFt.toFloat()
-            val sheetL = room.sheetSize.lengthFt.toFloat()
-            val seamStroke = Stroke(width = 2.2f)
+    var gx = 0f
+    while (gx <= geom.wallLenFt + 0.01f) {
+        val x = geom.left + gx * geom.scale
+        drawLine(gridLine, Offset(x, geom.top), Offset(x, geom.top + geom.drawH), strokeWidth = 1f)
+        gx += 2f
+    }
+    var gy = 0f
+    while (gy <= geom.wallHtFt + 0.01f) {
+        val y = geom.top + gy * geom.scale
+        drawLine(gridLine, Offset(geom.left, y), Offset(geom.left + geom.drawW, y), strokeWidth = 1f)
+        gy += 2f
+    }
 
-            if (effectiveOrientation == HangOrientation.VERTICAL) {
-                val cols = ceil(wallLenFt / sheetW).toInt().coerceAtLeast(1)
-                val rows = ceil(wallHtFt / sheetL).toInt().coerceAtLeast(1)
-                for (r in 0 until rows) {
-                    val y0 = top + (r * sheetL).coerceAtMost(wallHtFt) * scale
-                    val y1 = top + ((r + 1) * sheetL).coerceAtMost(wallHtFt) * scale
-                    for (c in 0 until cols) {
-                        val x0 = left + (c * sheetW).coerceAtMost(wallLenFt) * scale
-                        val x1 = left + ((c + 1) * sheetW).coerceAtMost(wallLenFt) * scale
-                        drawRect(
-                            color = sheetSeamColor,
-                            topLeft = Offset(x0, y0),
-                            size = Size(x1 - x0, y1 - y0),
-                            style = seamStroke,
-                        )
-                    }
-                }
-            } else {
-                val courses = ceil(wallHtFt / sheetW).toInt().coerceAtLeast(1)
-                for (course in 0 until courses) {
-                    val y0 = top + (course * sheetW).coerceAtMost(wallHtFt) * scale
-                    val y1 = top + ((course + 1) * sheetW).coerceAtMost(wallHtFt) * scale
-                    val staggerFt = if (course % 2 == 1) sheetL / 2f else 0f
-                    var curX = 0f
-                    var firstSpan = if (staggerFt > 0f) staggerFt else sheetL
-                    while (curX < wallLenFt - 0.01f) {
-                        val nextX = (curX + firstSpan).coerceAtMost(wallLenFt)
-                        val x0 = left + curX * scale
-                        val x1 = left + nextX * scale
-                        drawRect(
-                            color = sheetSeamColor,
-                            topLeft = Offset(x0, y0),
-                            size = Size(x1 - x0, y1 - y0),
-                            style = seamStroke,
-                        )
-                        curX = nextX
-                        firstSpan = sheetL
-                    }
-                }
-            }
+    var sx = 0f
+    while (sx <= geom.wallLenFt + 0.01f) {
+        val x = geom.left + sx.coerceAtMost(geom.wallLenFt) * geom.scale
+        drawLine(
+            color = studLineColor,
+            start = Offset(x, geom.top),
+            end = Offset(x, geom.top + geom.drawH),
+            strokeWidth = 1.6f,
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)),
+        )
+        sx += studStepFt
+    }
+}
 
-            // 4. Top plate & bottom track/plate highlight bands
-            drawLine(plateColor, Offset(left, top), Offset(left + drawW, top), strokeWidth = 4f)
-            drawLine(plateColor, Offset(left, top + drawH), Offset(left + drawW, top + drawH), strokeWidth = 4f)
+private fun DrawScope.drawDrywallSheetSeams(
+    geom: CanvasGeometry,
+    room: RoomSpec,
+    effectiveOrientation: HangOrientation,
+) {
+    val sheetSeamColor = Color(0xFF6FA8FF)
+    val sheetW = room.sheetSize.widthFt.toFloat()
+    val sheetL = room.sheetSize.lengthFt.toFloat()
+    val seamStroke = Stroke(width = 2.2f)
 
-            // 5. Rough openings with king/jack framing edges
-            room.openings.forEach { op ->
-                val opW = op.widthFt.toFloat().coerceAtMost(wallLenFt)
-                val opH = op.heightFt.toFloat().coerceAtMost(wallHtFt)
-                val opX = op.offsetFromLeftFt.toFloat().coerceIn(0f, (wallLenFt - opW).coerceAtLeast(0f))
-                val sill = op.sillHeightFt.toFloat().coerceIn(0f, (wallHtFt - opH).coerceAtLeast(0f))
-                val rectLeft = left + opX * scale
-                val rectWidth = opW * scale
-                val rectBottom = top + drawH - sill * scale
-                val rectTop = (rectBottom - opH * scale).coerceAtLeast(top)
-                val opColor = if (op.type == OpeningType.WINDOW) windowColor else doorColor
-
-                drawRect(
-                    color = opColor.copy(alpha = 0.24f),
-                    topLeft = Offset(rectLeft, rectTop),
-                    size = Size(rectWidth, rectBottom - rectTop),
-                )
-                drawRect(
-                    color = opColor,
-                    topLeft = Offset(rectLeft, rectTop),
-                    size = Size(rectWidth, rectBottom - rectTop),
-                    style = Stroke(width = 3f),
-                )
+    if (effectiveOrientation == HangOrientation.VERTICAL) {
+        val cols = ceil(geom.wallLenFt / sheetW).toInt().coerceAtLeast(1)
+        val rows = ceil(geom.wallHtFt / sheetL).toInt().coerceAtLeast(1)
+        for (r in 0 until rows) {
+            val y0 = geom.top + (r * sheetL).coerceAtMost(geom.wallHtFt) * geom.scale
+            val y1 = geom.top + ((r + 1) * sheetL).coerceAtMost(geom.wallHtFt) * geom.scale
+            for (c in 0 until cols) {
+                val x0 = geom.left + (c * sheetW).coerceAtMost(geom.wallLenFt) * geom.scale
+                val x1 = geom.left + ((c + 1) * sheetW).coerceAtMost(geom.wallLenFt) * geom.scale
+                drawRect(sheetSeamColor, Offset(x0, y0), Size(x1 - x0, y1 - y0), style = seamStroke)
             }
         }
+        return
+    }
+
+    val courses = ceil(geom.wallHtFt / sheetW).toInt().coerceAtLeast(1)
+    for (course in 0 until courses) {
+        val y0 = geom.top + (course * sheetW).coerceAtMost(geom.wallHtFt) * geom.scale
+        val y1 = geom.top + ((course + 1) * sheetW).coerceAtMost(geom.wallHtFt) * geom.scale
+        var curX = 0f
+        var firstSpan = if (course % 2 == 1) sheetL / 2f else sheetL
+        while (curX < geom.wallLenFt - 0.01f) {
+            val nextX = (curX + firstSpan).coerceAtMost(geom.wallLenFt)
+            val x0 = geom.left + curX * geom.scale
+            val x1 = geom.left + nextX * geom.scale
+            drawRect(sheetSeamColor, Offset(x0, y0), Size(x1 - x0, y1 - y0), style = seamStroke)
+            curX = nextX
+            firstSpan = sheetL
+        }
+    }
+}
+
+private fun DrawScope.drawPlatesAndOpenings(
+    geom: CanvasGeometry,
+    openings: List<RoughOpening>,
+) {
+    val plateColor = Color(0xFFE67E22)
+    val doorColor = Color(0xFF4FD1B8)
+    val windowColor = Color(0xFFFFB74D)
+
+    drawLine(plateColor, Offset(geom.left, geom.top), Offset(geom.left + geom.drawW, geom.top), strokeWidth = 4f)
+    val bottomY = geom.top + geom.drawH
+    drawLine(plateColor, Offset(geom.left, bottomY), Offset(geom.left + geom.drawW, bottomY), strokeWidth = 4f)
+
+    openings.forEach { op ->
+        val opW = op.widthFt.toFloat().coerceAtMost(geom.wallLenFt)
+        val opH = op.heightFt.toFloat().coerceAtMost(geom.wallHtFt)
+        val opX = op.offsetFromLeftFt.toFloat().coerceIn(0f, (geom.wallLenFt - opW).coerceAtLeast(0f))
+        val sill = op.sillHeightFt.toFloat().coerceIn(0f, (geom.wallHtFt - opH).coerceAtLeast(0f))
+        val rectLeft = geom.left + opX * geom.scale
+        val rectBottom = bottomY - sill * geom.scale
+        val rectTop = (rectBottom - opH * geom.scale).coerceAtLeast(geom.top)
+        val opColor = if (op.type == OpeningType.WINDOW) windowColor else doorColor
+        val boxSize = Size(opW * geom.scale, rectBottom - rectTop)
+
+        drawRect(opColor.copy(alpha = 0.24f), Offset(rectLeft, rectTop), boxSize)
+        drawRect(opColor, Offset(rectLeft, rectTop), boxSize, style = Stroke(width = 3f))
     }
 }
 
