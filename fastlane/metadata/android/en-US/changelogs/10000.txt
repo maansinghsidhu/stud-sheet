@@ -1,0 +1,1 @@
+Initial commercial release of StudSheet: offline drywall board, USG Level 1-5 mud/tape, and wood/steel stud framing takeoff with interactive elevation grid canvas, CSV import/export, Glance widget, AI blueprint extraction, and PDF bid proposals.

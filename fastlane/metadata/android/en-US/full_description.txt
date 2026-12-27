@@ -1,0 +1,14 @@
+StudSheet is the fast, offline-first drywall and stud framing estimator built for hangers, tapers, framers, and remodeling contractors.
+
+FREE OFFLINE WORKBENCH (ZERO ADS, ZERO FORCED LOGIN):
+• Room-by-Room Drywall Takeoff: Calculate 4x8, 4x9, 4x10, and 4x12 sheetrock boards with Horizontal vs. Vertical hang optimization and custom waste allowance.
+• Interactive Wall Elevation Grid Canvas: Tap directly on the scaled blueprint grid to place or remove doors and windows while viewing 16" or 24" O.C. stud bays and staggered sheet seams.
+• USG Level 1–5 Finish Math: Get joint compound gallon buckets (4.5 gal), paper or fiberglass mesh tape rolls, 8/10/12 ft corner bead sticks, and coarse/fine screw counts (~1.25/sq ft).
+• Wood & Metal Stud Framing: 16" and 24" O.C. 2x4/2x6 wood or 3-5/8" and 6" (25ga/20ga) steel studs including single/double top plates, bottom track, king/jack studs, cripples, and header lumber.
+• Instant Supply-House Pick-List: Copy formatted totals or export/import CSV room schedules via Android Share Sheet.
+• Home Screen Widget & Shortcuts: Check active job totals from your home screen or jump straight to New Drywall Room, Metal Stud Wall, or Mud Check.
+
+PRO FEATURES (OPTIONAL):
+• AI Blueprint & Wall Photo Extractor (Gemini): Pick a photo of a floorplan or framed wall via Photo Picker to extract room dimensions and rough openings.
+• Client-Ready PDF Bid Proposals: Export branded room-by-room hanging, taping, and framing quotes.
+• Custom Price Books & Cloud Crew Sync: Save supplier pricing and sync jobs across devices via optional Google Sign-In.

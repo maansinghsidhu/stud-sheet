@@ -1,0 +1,1 @@
+Lançamento inicial StudSheet v1.0.0: orçamento offline de drywall, massa USG, montantes de aço/madeira, grade interativa e PDF.

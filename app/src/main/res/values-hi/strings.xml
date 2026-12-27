@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudSheet</string>
+    <string name="shortcut_new_room_short">नया कमरा</string>
+    <string name="shortcut_new_room_long">नया ड्राईवॉल कमरा</string>
+    <string name="shortcut_metal_stud_short">मेटल स्टड</string>
+    <string name="shortcut_metal_stud_long">मेटल स्टड दीवार</string>
+    <string name="shortcut_mud_check_short">पुट्टी जांच</string>
+    <string name="shortcut_mud_check_long">जॉइंट कंपाउंड और टेप</string>
+    <string name="widget_description">सक्रिय प्रोजेक्ट के लिए ड्राईवॉल शीट, कंपाउंड और स्टड गिनती देखें।</string>
+</resources>

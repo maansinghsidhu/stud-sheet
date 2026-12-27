@@ -1,0 +1,1 @@
+﻿import os\nprint("Hello from python")\n

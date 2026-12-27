@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudSheet</string>
+    <string name="shortcut_new_room_short">新規部屋</string>
+    <string name="shortcut_new_room_long">新規石膏ボード部屋</string>
+    <string name="shortcut_metal_stud_short">軽量鉄骨</string>
+    <string name="shortcut_metal_stud_long">スチールスタッド壁</string>
+    <string name="shortcut_mud_check_short">パテ確認</string>
+    <string name="shortcut_mud_check_long">パテ・テープ数量確認</string>
+    <string name="widget_description">選択中現場の石膏ボード枚数、パテ容量、スタッド本数を表示します。</string>
+</resources>

@@ -1,0 +1,1 @@
+StudSheet çevrimdışı çalışan alçıpan ve iskelet metraj uygulamasıdır. 4x8–4x12 levha yerleşimi, USG Seviye 1–5 derz dolgu kovaları, bant, köşe profili, vida ve 16/24 inç ahşap/çelik profil hesaplamalarını içerir. Etkileşimli duvar ızgarası, CSV aktarımı, widget ve Pro AI plan okuyucu sunar.

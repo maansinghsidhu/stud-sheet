@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudSheet</string>
+    <string name="shortcut_new_room_short">Novo cômodo</string>
+    <string name="shortcut_new_room_long">Novo cômodo de drywall</string>
+    <string name="shortcut_metal_stud_short">Perfil aço</string>
+    <string name="shortcut_metal_stud_long">Parede steel frame</string>
+    <string name="shortcut_mud_check_short">Massa</string>
+    <string name="shortcut_mud_check_long">Cálculo de massa e fita</string>
+    <string name="widget_description">Chapas de drywall, massa e montantes ao vivo do orçamento ativo.</string>
+</resources>

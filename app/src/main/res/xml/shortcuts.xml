@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_drywall_room"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutShortLabel="@string/shortcut_new_room_short"
+        android:shortcutLongLabel="@string/shortcut_new_room_long">
+        <intent
+            android:action="com.northfield.studsheet.ACTION_NEW_ROOM"
+            android:targetPackage="com.northfield.studsheet"
+            android:targetClass="com.northfield.studsheet.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="metal_stud_wall"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutShortLabel="@string/shortcut_metal_stud_short"
+        android:shortcutLongLabel="@string/shortcut_metal_stud_long">
+        <intent
+            android:action="com.northfield.studsheet.ACTION_METAL_STUD"
+            android:targetPackage="com.northfield.studsheet"
+            android:targetClass="com.northfield.studsheet.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="mud_tape_check"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutShortLabel="@string/shortcut_mud_check_short"
+        android:shortcutLongLabel="@string/shortcut_mud_check_long">
+        <intent
+            android:action="com.northfield.studsheet.ACTION_MUD_CHECK"
+            android:targetPackage="com.northfield.studsheet"
+            android:targetClass="com.northfield.studsheet.MainActivity" />
+    </shortcut>
+</shortcuts>

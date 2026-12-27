@@ -1,0 +1,1 @@
+StudSheet berechnet Gipskartonplatten (4x8 bis 4x12), Spachtelmasse USG Level 1–5, Fugendeckstreifen, Eckschutz, Schrauben sowie Holz- oder Metallständerwände komplett offline. Mit interaktivem Wandraster für Türen/Fenster, CSV-Export, Widget und Pro-KI-Grundrisserkennung.

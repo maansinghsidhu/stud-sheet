@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudSheet</string>
+    <string name="shortcut_new_room_short">Ruang Baru</string>
+    <string name="shortcut_new_room_long">Ruang Drywall Baru</string>
+    <string name="shortcut_metal_stud_short">Rangka Baja</string>
+    <string name="shortcut_metal_stud_long">Dinding Metal Stud</string>
+    <string name="shortcut_mud_check_short">Cek Kompon</string>
+    <string name="shortcut_mud_check_long">Cek Kompon &amp; Tape</string>
+    <string name="widget_description">Jumlah papan gypsum, kompon, dan rangka stud langsung untuk proyek aktif.</string>
+</resources>

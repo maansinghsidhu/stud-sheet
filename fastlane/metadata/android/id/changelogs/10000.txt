@@ -1,0 +1,1 @@
+Rilis perdana StudSheet v1.0.0: kalkulator drywall, kompon USG, rangka stud kayu/baja offline, kanvas grid, dan PDF.

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudSheet</string>
+    <string name="shortcut_new_room_short">Nouvelle pièce</string>
+    <string name="shortcut_new_room_long">Nouvelle pièce placo</string>
+    <string name="shortcut_metal_stud_short">Rails métal</string>
+    <string name="shortcut_metal_stud_long">Cloison ossature métal</string>
+    <string name="shortcut_mud_check_short">Enduit</string>
+    <string name="shortcut_mud_check_long">Vérifier enduit et bande</string>
+    <string name="widget_description">Plaques, enduit et montants en direct pour votre chantier actif.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudSheet</string>
+    <string name="shortcut_new_room_short">Nueva sala</string>
+    <string name="shortcut_new_room_long">Nueva sala de pladur</string>
+    <string name="shortcut_metal_stud_short">Perfil metal</string>
+    <string name="shortcut_metal_stud_long">Muro con perfil metálico</string>
+    <string name="shortcut_mud_check_short">Masilla</string>
+    <string name="shortcut_mud_check_long">Revisión de masilla y cinta</string>
+    <string name="widget_description">Placas de yeso, masilla y montantes en vivo para tu obra activa.</string>
+</resources>

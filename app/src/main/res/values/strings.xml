@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudSheet</string>
+    <string name="shortcut_new_room_short">New Room</string>
+    <string name="shortcut_new_room_long">New Drywall Room</string>
+    <string name="shortcut_metal_stud_short">Metal Studs</string>
+    <string name="shortcut_metal_stud_long">Metal Stud Wall</string>
+    <string name="shortcut_mud_check_short">Mud Check</string>
+    <string name="shortcut_mud_check_long">Mud &amp; Tape Check</string>
+    <string name="widget_description">Live drywall sheets, joint compound, and stud framing count for your active takeoff.</string>
+</resources>
