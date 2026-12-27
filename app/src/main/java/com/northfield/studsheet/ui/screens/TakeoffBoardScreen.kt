@@ -38,8 +38,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.northfield.studsheet.R
 import com.northfield.studsheet.WorkbenchUiState
 import com.northfield.studsheet.domain.HangOrientation
 import com.northfield.studsheet.domain.OpeningType
@@ -140,7 +142,7 @@ private fun RoomStripRow(
             )
         }
         OutlinedButton(onClick = onAddRoom) {
-            Text("+ Add Room")
+            Text(stringResource(R.string.btn_add_room_chip))
         }
     }
 }
@@ -157,14 +159,14 @@ private fun EmptyRoomCard(onAddRoom: () -> Unit) {
             modifier = Modifier.padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("No Rooms in This Takeoff Yet", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.empty_rooms_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                "Add a room or partition wall to generate staggered drywall sheets, mud buckets, and stud framing.",
+                stringResource(R.string.empty_rooms_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             OutlinedButton(onClick = onAddRoom) {
-                Text("Add First Room")
+                Text(stringResource(R.string.btn_add_first_room))
             }
         }
     }
@@ -200,7 +202,7 @@ private fun RoomDimensionsCard(
                         nameText = updated
                         onUpdateRoom { it.copy(name = updated.take(60)) }
                     },
-                    label = { Text("Room / Wall Label") },
+                    label = { Text(stringResource(R.string.label_room_wall)) },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
@@ -209,7 +211,7 @@ private fun RoomDimensionsCard(
                     IconButton(onClick = onDeleteRoom) {
                         Icon(
                             Icons.Outlined.DeleteOutline,
-                            contentDescription = "Delete Room",
+                            contentDescription = stringResource(R.string.cd_delete_room),
                             tint = MaterialTheme.colorScheme.error,
                         )
                     }
@@ -243,7 +245,7 @@ private fun RoomDimensionFieldsRow(
     ) {
         DimensionField(
             value = lengthText,
-            label = "Length (ft)",
+            label = stringResource(R.string.label_length_ft),
             tag = "room_length_input",
             modifier = Modifier.weight(1f),
         ) { next ->
@@ -254,7 +256,9 @@ private fun RoomDimensionFieldsRow(
         }
         DimensionField(
             value = widthText,
-            label = if (room.isSingleWallOnly) "Width (off)" else "Width (ft)",
+            label = stringResource(
+                if (room.isSingleWallOnly) R.string.label_width_off else R.string.label_width_ft,
+            ),
             tag = "room_width_input",
             enabled = !room.isSingleWallOnly,
             modifier = Modifier.weight(1f),
@@ -266,7 +270,7 @@ private fun RoomDimensionFieldsRow(
         }
         DimensionField(
             value = heightText,
-            label = "Ceiling (ft)",
+            label = stringResource(R.string.label_ceiling_ft),
             tag = "room_height_input",
             modifier = Modifier.weight(1f),
         ) { next ->
@@ -288,7 +292,7 @@ private fun RoomOptionSwitches(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("Single Partition Wall Only", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.toggle_single_wall), style = MaterialTheme.typography.bodyMedium)
         Switch(
             checked = room.isSingleWallOnly,
             onCheckedChange = { single ->
@@ -315,7 +319,7 @@ private fun RoomOptionSwitches(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Include Drywall Ceiling", style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.toggle_include_ceiling), style = MaterialTheme.typography.bodyMedium)
             Switch(
                 checked = room.includeCeiling,
                 onCheckedChange = { inc ->
@@ -366,7 +370,7 @@ private fun SheetAndHangConfigCard(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Board Size & Hang Optimization", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.section_board_hang), style = MaterialTheme.typography.titleMedium)
 
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SheetSize.entries.forEach { size ->
@@ -398,9 +402,13 @@ private fun SheetAndHangConfigCard(
 
             Column {
                 Text(
-                    text = "Waste Allowance: ${room.wastePercent.roundToInt()}% " +
-                        "(${drywall.rawSheets} net + ${drywall.wasteAllowanceSheets} waste = " +
-                        "${drywall.totalSheets} sheets)",
+                    text = stringResource(
+                        R.string.waste_allowance_fmt,
+                        room.wastePercent.roundToInt(),
+                        drywall.rawSheets,
+                        drywall.wasteAllowanceSheets,
+                        drywall.totalSheets,
+                    ),
                     style = MaterialTheme.typography.labelMedium,
                 )
                 Slider(
@@ -417,22 +425,25 @@ private fun SheetAndHangConfigCard(
                 color = MaterialTheme.colorScheme.primaryContainer,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    val comp = drywall.comparison
-                    Text(
-                        text = "Horiz vs Vert Matrix: ${comp.horizontalSheets} Horiz vs " +
-                            "${comp.verticalSheets} Vert sheets",
-                        style = TabularMetricMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
-                    Text(
-                        text = comp.buttJointReductionNote,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
-                }
+                HangComparisonContent(comp = drywall.comparison)
             }
         }
+    }
+}
+
+@Composable
+private fun HangComparisonContent(comp: com.northfield.studsheet.domain.OrientationComparison) {
+    Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            text = stringResource(R.string.horiz_vs_vert_fmt, comp.horizontalSheets, comp.verticalSheets),
+            style = TabularMetricMedium,
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
+        )
+        Text(
+            text = comp.buttJointReductionNote,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
+        )
     }
 }
 
@@ -460,9 +471,13 @@ private fun OpeningsListCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Rough Openings (${room.openings.size})", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    text = "-${String.format(Locale.US, "%.1f", deductedSqFt)} sq ft deducted",
+                    text = stringResource(R.string.section_openings_fmt, room.openings.size),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                val dedStr = String.format(Locale.US, "%.1f", deductedSqFt)
+                Text(
+                    text = stringResource(R.string.deducted_sqft_fmt, dedStr),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.secondary,
                 )
@@ -473,16 +488,15 @@ private fun OpeningsListCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                val thresh = room.openingDeductionThresholdSqFt.toInt()
                 Text(
-                    text = "Deduct All Openings (else >= ${room.openingDeductionThresholdSqFt.toInt()} sq ft)",
+                    text = stringResource(R.string.toggle_deduct_all_fmt, thresh),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f),
                 )
                 Switch(
                     checked = room.deductAllOpenings,
-                    onCheckedChange = { all ->
-                        onUpdateRoom { it.copy(deductAllOpenings = all) }
-                    },
+                    onCheckedChange = { all -> onUpdateRoom { it.copy(deductAllOpenings = all) } },
                 )
             }
 
@@ -491,13 +505,13 @@ private fun OpeningsListCard(
                     onClick = { onPlaceOpening(OpeningType.DOOR, room.lengthFt * 0.25) },
                     modifier = Modifier.testTag("add_opening_door_btn"),
                 ) {
-                    Text("+ 3x6'8\" Door")
+                    Text(stringResource(R.string.btn_add_door))
                 }
                 OutlinedButton(
                     onClick = { onPlaceOpening(OpeningType.WINDOW, room.lengthFt * 0.55) },
                     modifier = Modifier.testTag("add_opening_window_btn"),
                 ) {
-                    Text("+ 4x4' Window")
+                    Text(stringResource(R.string.btn_add_window))
                 }
             }
 
@@ -540,7 +554,7 @@ private fun OpeningRowItem(
             IconButton(onClick = onRemove) {
                 Icon(
                     Icons.Outlined.DeleteOutline,
-                    contentDescription = "Remove $label",
+                    contentDescription = stringResource(R.string.cd_remove_opening, label),
                     tint = MaterialTheme.colorScheme.error,
                 )
             }

@@ -30,6 +30,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.northfield.studsheet.MainActivity
+import com.northfield.studsheet.R
 import com.northfield.studsheet.data.local.StudSheetDatabase
 import com.northfield.studsheet.data.local.StudSheetPreferences
 import com.northfield.studsheet.data.repository.StudSheetRepository
@@ -69,9 +70,14 @@ class StudSheetGlanceWidget : GlanceAppWidget() {
             studs = summary.totalStuds,
         )
 
+        val headerText = context.getString(R.string.widget_header_rooms, snapshot.roomCount)
+        val sheetsLbl = context.getString(R.string.metric_sheets)
+        val mudLbl = context.getString(R.string.widget_mud_short)
+        val studsLbl = context.getString(R.string.metric_studs)
+
         provideContent {
             GlanceTheme {
-                WidgetCardContent(snapshot)
+                WidgetCardContent(snapshot, headerText, sheetsLbl, mudLbl, studsLbl)
             }
         }
     }
@@ -91,7 +97,13 @@ class StudSheetGlanceWidget : GlanceAppWidget() {
 }
 
 @Composable
-private fun WidgetCardContent(snapshot: WidgetTakeoffSnapshot) {
+private fun WidgetCardContent(
+    snapshot: WidgetTakeoffSnapshot,
+    headerText: String,
+    sheetsLbl: String,
+    mudLbl: String,
+    studsLbl: String,
+) {
     val bgColor = ColorProvider(Color(0xFF111821))
     val accentBlue = ColorProvider(Color(0xFF6FA8FF))
     val textPrimary = ColorProvider(Color(0xFFF0F4F8))
@@ -108,7 +120,7 @@ private fun WidgetCardContent(snapshot: WidgetTakeoffSnapshot) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "STUDSHEET • ${snapshot.roomCount} ROOMS",
+            text = headerText,
             style = TextStyle(
                 color = accentBlue,
                 fontSize = 11.sp,
@@ -128,7 +140,7 @@ private fun WidgetCardContent(snapshot: WidgetTakeoffSnapshot) {
         Spacer(modifier = GlanceModifier.height(8.dp))
         Row(modifier = GlanceModifier.fillMaxWidth()) {
             WidgetMetricTile(
-                label = "SHEETS",
+                label = sheetsLbl,
                 value = "${snapshot.sheets}",
                 bg = cellBg,
                 labelColor = textSecondary,
@@ -138,7 +150,7 @@ private fun WidgetCardContent(snapshot: WidgetTakeoffSnapshot) {
             Spacer(modifier = GlanceModifier.width(6.dp))
             val mudLabel = String.format(Locale.US, "%.1f gal", snapshot.mudGallons)
             WidgetMetricTile(
-                label = "MUD",
+                label = mudLbl,
                 value = mudLabel,
                 bg = cellBg,
                 labelColor = textSecondary,
@@ -147,7 +159,7 @@ private fun WidgetCardContent(snapshot: WidgetTakeoffSnapshot) {
             )
             Spacer(modifier = GlanceModifier.width(6.dp))
             WidgetMetricTile(
-                label = "STUDS",
+                label = studsLbl,
                 value = "${snapshot.studs}",
                 bg = cellBg,
                 labelColor = textSecondary,

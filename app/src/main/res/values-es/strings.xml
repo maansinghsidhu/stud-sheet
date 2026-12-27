@@ -1,11 +1,135 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">StudSheet</string>
-    <string name="shortcut_new_room_short">Nueva sala</string>
-    <string name="shortcut_new_room_long">Nueva sala de pladur</string>
-    <string name="shortcut_metal_stud_short">Perfil metal</string>
-    <string name="shortcut_metal_stud_long">Muro con perfil metálico</string>
-    <string name="shortcut_mud_check_short">Masilla</string>
-    <string name="shortcut_mud_check_long">Revisión de masilla y cinta</string>
-    <string name="widget_description">Placas de yeso, masilla y montantes en vivo para tu obra activa.</string>
+    <string name="shortcut_new_room_short">Nueva habitación</string>
+    <string name="shortcut_new_room_long">Nueva habitación de pladur</string>
+    <string name="shortcut_metal_stud_short">Perfiles metálicos</string>
+    <string name="shortcut_metal_stud_long">Pared de montantes metálicos</string>
+    <string name="shortcut_mud_check_short">Control de masilla</string>
+    <string name="shortcut_mud_check_long">Control de masilla y cinta</string>
+    <string name="widget_description">Conteo en tiempo real de placas de pladur, pasta para juntas y perfilería metálica para tu obra activa.</string>
+
+    <string name="tab_takeoff">Placas y cuadrícula</string>
+    <string name="tab_framing">Estructura</string>
+    <string name="tab_finish">Masilla y exportar</string>
+    <string name="tab_pro_hub">IA y Pro</string>
+
+    <string name="header_default_job">Presupuesto StudSheet</string>
+    <string name="header_pro_badge">PRO</string>
+    <string name="header_add_room">Habitación</string>
+    <string name="cd_switch_job">Cambiar obra</string>
+    <string name="cd_add_room">Añadir habitación</string>
+    <string name="metric_sheets">PLACAS</string>
+    <string name="metric_mud_gal">GAL MASILLA</string>
+    <string name="metric_studs">MONTANTES</string>
+    <string name="metric_est_cost">COSTO EST.</string>
+    <string name="widget_header_rooms">STUDSHEET • %1$d HABITACIONES</string>
+    <string name="widget_mud_short">MASILLA</string>
+
+    <string name="dialog_jobs_title">Obras de pladur</string>
+    <string name="dialog_new_job_name">Nombre de nueva obra</string>
+    <string name="dialog_client_optional">Cliente / Contratista (opcional)</string>
+    <string name="btn_create_job">Crear obra</string>
+    <string name="btn_done">Listo</string>
+    <string name="btn_delete_current">Eliminar actual</string>
+    <string name="btn_close">Cerrar</string>
+    <string name="btn_cancel">Cancelar</string>
+
+    <string name="canvas_title">Elevación de pared y cuadrícula de placas</string>
+    <string name="canvas_hint">Toca la cuadrícula de la pared superior para colocar puertas/ventanas o toca un hueco en modo Inspección para eliminarlo.</string>
+    <string name="canvas_tap_inspect">Inspeccionar / Eliminar</string>
+    <string name="canvas_tap_door">+ Puerta (3x6\'8\")</string>
+    <string name="canvas_tap_window">+ Ventana (4x4\')</string>
+    <string name="canvas_cd_template">Cuadrícula interactiva de plano de elevación de pared para %1$s</string>
+
+    <string name="btn_add_room_chip">+ Añadir habitación</string>
+    <string name="empty_rooms_title">Aún no hay habitaciones en este presupuesto</string>
+    <string name="empty_rooms_body">Añade una habitación o tabique para generar placas de pladur escalonadas, cubos de masilla y perfilería.</string>
+    <string name="btn_add_first_room">Añadir primera habitación</string>
+    <string name="label_room_wall">Etiqueta de habitación / pared</string>
+    <string name="cd_delete_room">Eliminar habitación</string>
+    <string name="label_length_ft">Largo (pies)</string>
+    <string name="label_width_off">Ancho (off)</string>
+    <string name="label_width_ft">Ancho (pies)</string>
+    <string name="label_ceiling_ft">Techo (pies)</string>
+    <string name="toggle_single_wall">Solo tabique simple</string>
+    <string name="toggle_include_ceiling">Incluir techo de pladur</string>
+    <string name="section_board_hang">Tamaño de placa y optimización de montaje</string>
+    <string name="waste_allowance_fmt" formatted="false">Margen de desperdicio: %1$d%% (%2$d neto + %3$d desperdicio = %4$d placas)</string>
+    <string name="horiz_vs_vert_fmt">Matriz horiz vs vert: %1$s horiz frente a %2$s vert placas</string>
+    <string name="section_openings_fmt">Huecos estimados (%1$d)</string>
+    <string name="deducted_sqft_fmt">-%1$s pies cuadrados deducidos</string>
+    <string name="toggle_deduct_all_fmt">Deducir todos los huecos (si no &gt;= %1$d pies cuadrados)</string>
+    <string name="btn_add_door">+ Puerta 3x6\'8\"</string>
+    <string name="btn_add_window">+ Ventana 4x4\'</string>
+    <string name="cd_remove_opening">Eliminar %1$s</string>
+
+    <string name="framing_empty">Añade una habitación en Placas y cuadrícula para calcular la perfilería.</string>
+    <string name="framing_spec_title">Especificación de perfilería — %1$s</string>
+    <string name="framing_material_label">Material y calibre</string>
+    <string name="framing_spacing_label">Separación de montantes (eje)</string>
+    <string name="framing_top_plate_label">Configuración de solera superior</string>
+    <string name="framing_schedule_fmt">Planificación de montantes y soleras (%1$s)</string>
+    <string name="framing_total_studs">TOTAL MONTANTES</string>
+    <string name="framing_common_corners">COMUNES + ESQUINAS</string>
+    <string name="framing_king_studs">MONTANTES KING</string>
+    <string name="framing_jack_studs">MONTANTES JACK / JAMBA</string>
+    <string name="framing_cripple_studs">MONTANTES COJO (CRIPPLE)</string>
+    <string name="framing_plates_track">SOLERAS / GUÍAS DE 10\'</string>
+    <string name="framing_header_fmt">Madera para dintel / Guía cajón: %1$s pies lin</string>
+    <string name="framing_plates_summary_fmt">Solera/Guía inferior: %1$s pies  •  Solera/Guía superior: %2$s pies</string>
+    <string name="framing_job_totals_title">Totales de perfilería de la obra</string>
+    <string name="framing_job_cost_fmt">Costo estimado de perfilería: $%1$s</string>
+
+    <string name="finish_title_fmt">Pasta para juntas y cinta USG — %1$s</string>
+    <string name="finish_bead_fmt">Esquinero %1$s</string>
+    <string name="finish_takeoff_title">Cómputo de materiales de acabado</string>
+    <string name="finish_mud_label">MASILLA (%1$d x 4.5gal)</string>
+    <string name="finish_tape_label">CINTA (%1$s)</string>
+    <string name="finish_bead_label">ESQUINERO (%1$s)</string>
+    <string name="finish_screws_label">TORNILLOS (%1$d x 5lb)</string>
+    <string name="export_section_title">Lista de compra y oferta para cliente</string>
+    <string name="btn_copy_picklist">Copiar lista de compra</string>
+    <string name="btn_share_csv">Compartir CSV</string>
+    <string name="btn_import_csv">Importar CSV</string>
+    <string name="btn_share_json">Compartir JSON</string>
+    <string name="btn_restore_json">Restaurar JSON</string>
+    <string name="pdf_ready_title">PDF de propuesta de oferta Pro listo</string>
+    <string name="pdf_locked_title">Función Pro: Propuesta de oferta en PDF con marca</string>
+    <string name="btn_export_pdf">Exportar PDF de oferta para cliente</string>
+    <string name="btn_unlock_pdf">Desbloquear Pro para PDF de oferta</string>
+    <string name="dialog_import_csv_title">Importar planificación de habitaciones CSV</string>
+    <string name="dialog_import_csv_hint">Room,LengthFt,WidthFt,CeilingFt,Doors\nOffice,14,12,9,1</string>
+    <string name="btn_import_rooms">Importar habitaciones</string>
+    <string name="dialog_restore_json_title">Restaurar copia de seguridad JSON de StudSheet</string>
+    <string name="dialog_restore_json_hint">Pega los datos de la copia JSON de StudSheet exportada...</string>
+    <string name="btn_restore_job">Restaurar obra</string>
+
+    <string name="ai_section_title">Extractor de planos y fotos de paredes con IA</string>
+    <string name="ai_section_desc">Impulsado por Firebase AI Logic (gemini-2.5-flash). Selecciona un plano o foto de pared estructurada mediante el selector de fotos sin permisos para extraer largos, alturas y huecos.</string>
+    <string name="btn_pick_blueprint">Seleccionar foto de plano</string>
+    <string name="btn_pro_required_ai">Se requiere Pro para IA</string>
+    <string name="btn_run_sample_blueprint">Ejecutar plano de muestra</string>
+    <string name="ai_extracting">Extrayendo planificación de habitaciones...</string>
+    <string name="btn_add_extracted_rooms">Añadir %1$d habitación(es) a la obra</string>
+    <string name="billing_section_title">StudSheet Pro — Facturación de Google Play</string>
+    <string name="billing_best_value_fmt">%1$s • MEJOR VALOR</string>
+    <string name="btn_active">Activo</string>
+    <string name="btn_select">Seleccionar</string>
+    <string name="btn_restore_purchases">Restaurar compras</string>
+    <string name="debug_preview_title">Interruptor de vista previa Pro de depuración/QA</string>
+    <string name="debug_preview_sub">Alternador de verificación offline (solo compilaciones de depuración)</string>
+    <string name="sync_section_title">Sincronización de cuadrilla y preferencias</string>
+    <string name="btn_google_signin">Inicio de sesión opcional con Google</string>
+    <string name="btn_sync_jobs">Sincronizar obras ahora</string>
+    <string name="btn_sign_out">Cerrar sesión</string>
+    <string name="btn_custom_price_book">Libro de precios personalizado</string>
+    <string name="toggle_dynamic_color">Color dinámico de Material You</string>
+    <string name="btn_privacy_policy_fmt">Política de privacidad (%1$s)</string>
+    <string name="dialog_price_book_title">Precios personalizados de suministros</string>
+    <string name="price_label_sheet">Placa de pladur ($)</string>
+    <string name="price_label_mud">Cubo de masilla 4.5 gal ($)</string>
+    <string name="price_label_wood_stud">Montante de madera ($)</string>
+    <string name="price_label_steel_stud">Montante metálico ($)</string>
+    <string name="btn_save_prices">Guardar precios</string>
 </resources>

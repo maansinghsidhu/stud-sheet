@@ -33,8 +33,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.northfield.studsheet.R
 import com.northfield.studsheet.data.local.JobEntity
 import com.northfield.studsheet.domain.JobTakeoffSummary
 import com.northfield.studsheet.ui.theme.TabularMetricLarge
@@ -65,10 +67,10 @@ fun WorkbenchSummaryHeader(
                         .weight(1f, fill = false)
                         .testTag("job_selector_button"),
                 ) {
-                    Icon(Icons.Outlined.FolderOpen, contentDescription = "Switch Job")
+                    Icon(Icons.Outlined.FolderOpen, contentDescription = stringResource(R.string.cd_switch_job))
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = summary?.jobName ?: "StudSheet Takeoff",
+                        text = summary?.jobName ?: stringResource(R.string.header_default_job),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -80,7 +82,7 @@ fun WorkbenchSummaryHeader(
                         color = MaterialTheme.colorScheme.secondaryContainer,
                     ) {
                         Text(
-                            text = "PRO",
+                            text = stringResource(R.string.header_pro_badge),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -92,9 +94,9 @@ fun WorkbenchSummaryHeader(
                     onClick = onQuickAddRoom,
                     modifier = Modifier.testTag("add_room_button"),
                 ) {
-                    Icon(Icons.Outlined.Add, contentDescription = "Add Room")
+                    Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.cd_add_room))
                     Spacer(Modifier.width(4.dp))
-                    Text("Room")
+                    Text(stringResource(R.string.header_add_room))
                 }
             }
 
@@ -107,6 +109,10 @@ fun WorkbenchSummaryHeader(
 @Composable
 private fun SummaryMetricRow(summary: JobTakeoffSummary?) {
     val isLargeFont = LocalDensity.current.fontScale >= 1.25f
+    val sheetsLbl = stringResource(R.string.metric_sheets)
+    val mudLbl = stringResource(R.string.metric_mud_gal)
+    val studsLbl = stringResource(R.string.metric_studs)
+    val costLbl = stringResource(R.string.metric_est_cost)
     val sheetsVal = "${summary?.totalSheets ?: 0}"
     val mudVal = String.format(Locale.US, "%.1f", summary?.totalMudGallons ?: 0.0)
     val studsVal = "${summary?.totalStuds ?: 0}"
@@ -114,12 +120,12 @@ private fun SummaryMetricRow(summary: JobTakeoffSummary?) {
     if (isLargeFont) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MatrixMetricTile("SHEETS", sheetsVal, Modifier.weight(1f).testTag("metric_total_sheets"))
-                MatrixMetricTile("MUD GAL", mudVal, Modifier.weight(1f).testTag("metric_total_mud"))
+                MatrixMetricTile(sheetsLbl, sheetsVal, Modifier.weight(1f).testTag("metric_total_sheets"))
+                MatrixMetricTile(mudLbl, mudVal, Modifier.weight(1f).testTag("metric_total_mud"))
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MatrixMetricTile("STUDS", studsVal, Modifier.weight(1f).testTag("metric_total_studs"))
-                MatrixMetricTile("EST COST", costVal, Modifier.weight(1f))
+                MatrixMetricTile(studsLbl, studsVal, Modifier.weight(1f).testTag("metric_total_studs"))
+                MatrixMetricTile(costLbl, costVal, Modifier.weight(1f))
             }
         }
     } else {
@@ -127,10 +133,10 @@ private fun SummaryMetricRow(summary: JobTakeoffSummary?) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            MatrixMetricTile("SHEETS", sheetsVal, Modifier.weight(1f).testTag("metric_total_sheets"))
-            MatrixMetricTile("MUD GAL", mudVal, Modifier.weight(1f).testTag("metric_total_mud"))
-            MatrixMetricTile("STUDS", studsVal, Modifier.weight(1f).testTag("metric_total_studs"))
-            MatrixMetricTile("EST COST", costVal, Modifier.weight(1f))
+            MatrixMetricTile(sheetsLbl, sheetsVal, Modifier.weight(1f).testTag("metric_total_sheets"))
+            MatrixMetricTile(mudLbl, mudVal, Modifier.weight(1f).testTag("metric_total_mud"))
+            MatrixMetricTile(studsLbl, studsVal, Modifier.weight(1f).testTag("metric_total_studs"))
+            MatrixMetricTile(costLbl, costVal, Modifier.weight(1f))
         }
     }
 }
@@ -181,7 +187,7 @@ fun JobSwitcherDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Takeoff Jobs") },
+        title = { Text(stringResource(R.string.dialog_jobs_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -202,14 +208,14 @@ fun JobSwitcherDialog(
                 OutlinedTextField(
                     value = newJobName,
                     onValueChange = { newJobName = it },
-                    label = { Text("New Job Name") },
+                    label = { Text(stringResource(R.string.dialog_new_job_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = newClientName,
                     onValueChange = { newClientName = it },
-                    label = { Text("Client / GC (optional)") },
+                    label = { Text(stringResource(R.string.dialog_client_optional)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -218,13 +224,12 @@ fun JobSwitcherDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    if (newJobName.isNotBlank()) {
-                        onCreateJob(newJobName, newClientName)
-                    }
+                    if (newJobName.isNotBlank()) onCreateJob(newJobName, newClientName)
                     onDismiss()
                 },
             ) {
-                Text(if (newJobName.isNotBlank()) "Create Job" else "Done")
+                val btnRes = if (newJobName.isNotBlank()) R.string.btn_create_job else R.string.btn_done
+                Text(stringResource(btnRes))
             }
         },
         dismissButton = {
@@ -235,12 +240,10 @@ fun JobSwitcherDialog(
                         onDismiss()
                     },
                 ) {
-                    Text("Delete Current", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.btn_delete_current), color = MaterialTheme.colorScheme.error)
                 }
             } else {
-                TextButton(onClick = onDismiss) {
-                    Text("Close")
-                }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_close)) }
             }
         },
     )
