@@ -116,9 +116,9 @@ class PlayBillingEntitlementRepository(
 
     override suspend fun setDebugProPreview(enabled: Boolean) {
         if (!canUseDebugPreview) return
-        preferences.setDebugProPreview(enabled)
         _state.update { it.copy(isDebugPreviewEnabled = enabled) }
         recomputeEffectiveTier()
+        preferences.setDebugProPreview(enabled)
     }
 
     override fun onPurchasesUpdated(
