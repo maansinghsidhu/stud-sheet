@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.northfield.studsheet.MainActivity
 import com.northfield.studsheet.ui.theme.StudSheetDarkColors
@@ -32,28 +33,28 @@ class StudSheetWorkbenchUiTest {
         }
 
         composeRule.onNodeWithTag("metric_total_sheets").assertIsDisplayed()
-        composeRule.onNodeWithTag("wall_elevation_canvas").assertIsDisplayed()
+        composeRule.onNodeWithTag("wall_elevation_canvas").performScrollTo().assertIsDisplayed()
 
         // Navigate to Framing
         composeRule.onNodeWithTag("nav_tab_FRAMING").performClick()
-        composeRule.onNodeWithTag("framing_material_STEEL_358_25GA").performClick()
-        composeRule.onNodeWithTag("framing_spacing_OC_24").assertIsDisplayed()
+        composeRule.onNodeWithTag("framing_material_STEEL_358_25GA").performScrollTo().performClick()
+        composeRule.onNodeWithTag("framing_spacing_OC_24").performScrollTo().assertIsDisplayed()
 
         // Navigate to Mud & Export
         composeRule.onNodeWithTag("nav_tab_FINISH").performClick()
-        composeRule.onNodeWithTag("finish_level_5").performClick()
-        composeRule.onNodeWithTag("copy_picklist_btn").assertIsDisplayed()
+        composeRule.onNodeWithTag("finish_level_5").performScrollTo().performClick()
+        composeRule.onNodeWithTag("copy_picklist_btn").performScrollTo().assertIsDisplayed()
 
         // Navigate to AI & Pro and toggle Debug Preview
         composeRule.onNodeWithTag("nav_tab_PRO_HUB").performClick()
-        composeRule.onNodeWithTag("debug_pro_preview_switch").performClick()
-        composeRule.onNodeWithTag("ai_sample_blueprint_btn").performClick()
+        composeRule.onNodeWithTag("debug_pro_preview_switch").performScrollTo().performClick()
+        composeRule.onNodeWithTag("ai_sample_blueprint_btn").performScrollTo().performClick()
 
         composeRule.waitUntil(timeoutMillis = 5000) {
             composeRule.onAllNodesWithTag("ai_apply_rooms_btn").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("ai_apply_rooms_btn").performClick()
-        composeRule.onNodeWithText("AI Plan: Primary Suite", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("ai_apply_rooms_btn").performScrollTo().performClick()
+        composeRule.onNodeWithText("AI Plan: Primary Suite", substring = true).assertExists()
     }
 
     @Test

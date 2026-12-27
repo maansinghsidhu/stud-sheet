@@ -40,7 +40,7 @@ object DrywallCalculator {
         val vertWall = estimateWallSheets(wallSegs, height, deductedOpeningSqFt, sheet, HangOrientation.VERTICAL)
         val ceilingRawSheets = if (ceilingSqFt > 0.0) ceil(ceilingSqFt / sheet.areaSqFt).toInt() else 0
 
-        val comparison = buildComparison(horizWall, vertWall, ceilingRawSheets, netBoardSqFt, height, sheet)
+        val comparison = buildComparison(horizWall, vertWall, ceilingRawSheets, netBoardSqFt, room)
         val effectiveOrientation = when (room.hangOrientation) {
             HangOrientation.AUTO_OPTIMAL -> comparison.recommended
             else -> room.hangOrientation
@@ -72,8 +72,7 @@ object DrywallCalculator {
         vertWallSheets: Int,
         ceilingRawSheets: Int,
         netBoardSqFt: Double,
-        height: Double,
-        sheet: SheetSize,
+        room: RoomSpec,
     ): OrientationComparison {
         val horizTotalRaw = horizWallSheets + ceilingRawSheets
         val vertTotalRaw = vertWallSheets + ceilingRawSheets
@@ -82,13 +81,14 @@ object DrywallCalculator {
         } else {
             HangOrientation.VERTICAL
         }
+        val sheet = room.sheetSize
         return OrientationComparison(
             horizontalSheets = horizTotalRaw,
             verticalSheets = vertTotalRaw,
             horizontalWasteSqFt = (horizTotalRaw * sheet.areaSqFt - netBoardSqFt).coerceAtLeast(0.0),
             verticalWasteSqFt = (vertTotalRaw * sheet.areaSqFt - netBoardSqFt).coerceAtLeast(0.0),
             recommended = recommended,
-            buttJointReductionNote = buildOrientationNote(height, sheet, recommended),
+            buttJointReductionNote = buildOrientationNote(room.ceilingHeightFt, sheet, recommended),
         )
     }
 

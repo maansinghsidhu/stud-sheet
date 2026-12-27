@@ -118,46 +118,33 @@ fun StudSheetWorkbenchApp(
             }
 
             Box(modifier = Modifier.weight(1f)) {
-                when (uiState.activeTab) {
-                    WorkbenchTab.TAKEOFF -> TakeoffBoardScreen(
-                        uiState = uiState,
-                        onSelectRoom = onSelectRoom,
-                        onAddRoom = onAddRoom,
-                        onUpdateRoom = onUpdateRoom,
-                        onDeleteRoom = onDeleteRoom,
-                        onPlaceOpening = onPlaceOpening,
-                        onRemoveOpening = onRemoveOpening,
-                    )
-                    WorkbenchTab.FRAMING -> FramingScreen(
-                        uiState = uiState,
-                        onUpdateRoom = onUpdateRoom,
-                    )
-                    WorkbenchTab.FINISH -> FinishAndExportScreen(
-                        uiState = uiState,
-                        onUpdateRoom = onUpdateRoom,
-                        onCopyClipboard = onCopyClipboard,
-                        onExportCsv = onExportCsv,
-                        onExportJsonBackup = onExportJsonBackup,
-                        onImportCsv = onImportCsv,
-                        onRestoreJson = onRestoreJson,
-                        onExportPdfBid = onExportPdfBid,
-                        onOpenProUpgrade = { onSelectTab(WorkbenchTab.PRO_HUB) },
-                    )
-                    WorkbenchTab.PRO_HUB -> ProAndSyncScreen(
-                        uiState = uiState,
-                        onLaunchPhotoPicker = onLaunchPhotoPicker,
-                        onAnalyzeSampleBlueprint = onAnalyzeSampleBlueprint,
-                        onApplyExtractedRooms = onApplyExtractedRooms,
-                        onLaunchPurchase = onLaunchPurchase,
-                        onRestorePurchases = onRestorePurchases,
-                        onSetDebugProPreview = onSetDebugProPreview,
-                        onSignInGoogle = onSignInGoogle,
-                        onSignOut = onSignOut,
-                        onSyncCloud = onSyncCloud,
-                        onUpdatePriceBook = onUpdatePriceBook,
-                        onSetDynamicColor = onSetDynamicColor,
-                    )
-                }
+                WorkbenchTabContent(
+                    uiState = uiState,
+                    onSelectTab = onSelectTab,
+                    onSelectRoom = onSelectRoom,
+                    onAddRoom = onAddRoom,
+                    onUpdateRoom = onUpdateRoom,
+                    onDeleteRoom = onDeleteRoom,
+                    onPlaceOpening = onPlaceOpening,
+                    onRemoveOpening = onRemoveOpening,
+                    onCopyClipboard = onCopyClipboard,
+                    onExportCsv = onExportCsv,
+                    onExportJsonBackup = onExportJsonBackup,
+                    onImportCsv = onImportCsv,
+                    onRestoreJson = onRestoreJson,
+                    onExportPdfBid = onExportPdfBid,
+                    onLaunchPhotoPicker = onLaunchPhotoPicker,
+                    onAnalyzeSampleBlueprint = onAnalyzeSampleBlueprint,
+                    onApplyExtractedRooms = onApplyExtractedRooms,
+                    onLaunchPurchase = onLaunchPurchase,
+                    onRestorePurchases = onRestorePurchases,
+                    onSetDebugProPreview = onSetDebugProPreview,
+                    onSignInGoogle = onSignInGoogle,
+                    onSignOut = onSignOut,
+                    onSyncCloud = onSyncCloud,
+                    onUpdatePriceBook = onUpdatePriceBook,
+                    onSetDynamicColor = onSetDynamicColor,
+                )
             }
         }
     }
@@ -170,6 +157,76 @@ fun StudSheetWorkbenchApp(
             onCreateJob = onCreateJob,
             onDeleteActiveJob = onDeleteActiveJob,
             onDismiss = { showJobDialog = false },
+        )
+    }
+}
+
+@Composable
+private fun WorkbenchTabContent(
+    uiState: WorkbenchUiState,
+    onSelectTab: (WorkbenchTab) -> Unit,
+    onSelectRoom: (String) -> Unit,
+    onAddRoom: () -> Unit,
+    onUpdateRoom: ((RoomSpec) -> RoomSpec) -> Unit,
+    onDeleteRoom: (String) -> Unit,
+    onPlaceOpening: (OpeningType, Double) -> Unit,
+    onRemoveOpening: (String) -> Unit,
+    onCopyClipboard: () -> Unit,
+    onExportCsv: () -> Unit,
+    onExportJsonBackup: () -> Unit,
+    onImportCsv: (String) -> Unit,
+    onRestoreJson: (String) -> Unit,
+    onExportPdfBid: () -> Unit,
+    onLaunchPhotoPicker: () -> Unit,
+    onAnalyzeSampleBlueprint: () -> Unit,
+    onApplyExtractedRooms: () -> Unit,
+    onLaunchPurchase: (Activity, BillingPlan) -> Unit,
+    onRestorePurchases: () -> Unit,
+    onSetDebugProPreview: (Boolean) -> Unit,
+    onSignInGoogle: () -> Unit,
+    onSignOut: () -> Unit,
+    onSyncCloud: () -> Unit,
+    onUpdatePriceBook: (MaterialPriceBook) -> Unit,
+    onSetDynamicColor: (Boolean) -> Unit,
+) {
+    when (uiState.activeTab) {
+        WorkbenchTab.TAKEOFF -> TakeoffBoardScreen(
+            uiState = uiState,
+            onSelectRoom = onSelectRoom,
+            onAddRoom = onAddRoom,
+            onUpdateRoom = onUpdateRoom,
+            onDeleteRoom = onDeleteRoom,
+            onPlaceOpening = onPlaceOpening,
+            onRemoveOpening = onRemoveOpening,
+        )
+        WorkbenchTab.FRAMING -> FramingScreen(
+            uiState = uiState,
+            onUpdateRoom = onUpdateRoom,
+        )
+        WorkbenchTab.FINISH -> FinishAndExportScreen(
+            uiState = uiState,
+            onUpdateRoom = onUpdateRoom,
+            onCopyClipboard = onCopyClipboard,
+            onExportCsv = onExportCsv,
+            onExportJsonBackup = onExportJsonBackup,
+            onImportCsv = onImportCsv,
+            onRestoreJson = onRestoreJson,
+            onExportPdfBid = onExportPdfBid,
+            onOpenProUpgrade = { onSelectTab(WorkbenchTab.PRO_HUB) },
+        )
+        WorkbenchTab.PRO_HUB -> ProAndSyncScreen(
+            uiState = uiState,
+            onLaunchPhotoPicker = onLaunchPhotoPicker,
+            onAnalyzeSampleBlueprint = onAnalyzeSampleBlueprint,
+            onApplyExtractedRooms = onApplyExtractedRooms,
+            onLaunchPurchase = onLaunchPurchase,
+            onRestorePurchases = onRestorePurchases,
+            onSetDebugProPreview = onSetDebugProPreview,
+            onSignInGoogle = onSignInGoogle,
+            onSignOut = onSignOut,
+            onSyncCloud = onSyncCloud,
+            onUpdatePriceBook = onUpdatePriceBook,
+            onSetDynamicColor = onSetDynamicColor,
         )
     }
 }
