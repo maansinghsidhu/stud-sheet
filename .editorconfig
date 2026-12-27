@@ -15,4 +15,12 @@ ktlint_standard_multiline-expression-wrapping = disabled
 ktlint_standard_function-signature = disabled
 ktlint_standard_function-expression-body = disabled
 ktlint_standard_chain-method-continuation = disabled
+ktlint_standard_property-wrapping = disabled
+ktlint_standard_parameter-wrapping = disabled
+ktlint_standard_argument-list-wrapping = disabled
+ktlint_standard_parameter-list-wrapping = disabled
+ktlint_standard_if-else-wrapping = disabled
+ktlint_standard_binary-expression-wrapping = disabled
+ktlint_standard_trailing-comma-on-call-site = disabled
+ktlint_standard_trailing-comma-on-declaration-site = disabled
 
