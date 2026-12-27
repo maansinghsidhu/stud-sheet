@@ -19,6 +19,7 @@ import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.northfield.studsheet.ui.screens.StudSheetWorkbenchApp
+import com.northfield.studsheet.ui.screens.WorkbenchActions
 import com.northfield.studsheet.ui.theme.StudSheetTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -44,40 +45,43 @@ class MainActivity : ComponentActivity() {
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             StudSheetTheme(dynamicColor = uiState.useDynamicColor) {
+                val actions = WorkbenchActions(
+                        onSelectTab = viewModel::selectTab,
+                        onSelectJob = viewModel::selectJob,
+                        onCreateJob = viewModel::createJob,
+                        onDeleteActiveJob = viewModel::deleteActiveJob,
+                        onSelectRoom = viewModel::selectRoom,
+                        onAddRoom = { viewModel.addQuickRoom() },
+                        onUpdateRoom = viewModel::updateSelectedRoom,
+                        onDeleteRoom = viewModel::deleteRoom,
+                        onPlaceOpening = viewModel::addOpeningToSelectedRoom,
+                        onRemoveOpening = viewModel::removeOpeningFromSelectedRoom,
+                        onCopyClipboard = ::copyPickListToClipboard,
+                        onExportCsv = ::shareCsvPickList,
+                        onExportJsonBackup = ::shareJsonBackup,
+                        onImportCsv = viewModel::importCsvText,
+                        onRestoreJson = viewModel::restoreJsonBackup,
+                        onExportPdfBid = ::shareBidPdf,
+                        onLaunchPhotoPicker = {
+                            photoPickerLauncher.launch(
+                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                            )
+                        },
+                        onAnalyzeSampleBlueprint = viewModel::analyzeSampleBlueprint,
+                        onApplyExtractedRooms = viewModel::applyExtractedAiRooms,
+                        onLaunchPurchase = viewModel::launchPurchase,
+                        onRestorePurchases = viewModel::restorePurchases,
+                        onSetDebugProPreview = viewModel::setDebugProPreview,
+                        onSignInGoogle = { viewModel.signInWithGoogle(this@MainActivity) },
+                        onSignOut = viewModel::signOut,
+                        onSyncCloud = viewModel::syncCloud,
+                        onUpdatePriceBook = viewModel::updatePriceBook,
+                        onSetDynamicColor = viewModel::setDynamicColor,
+                        onBannerShown = viewModel::clearBanner,
+                    )
                 StudSheetWorkbenchApp(
                     uiState = uiState,
-                    onSelectTab = viewModel::selectTab,
-                    onSelectJob = viewModel::selectJob,
-                    onCreateJob = viewModel::createJob,
-                    onDeleteActiveJob = viewModel::deleteActiveJob,
-                    onSelectRoom = viewModel::selectRoom,
-                    onAddRoom = { viewModel.addQuickRoom() },
-                    onUpdateRoom = viewModel::updateSelectedRoom,
-                    onDeleteRoom = viewModel::deleteRoom,
-                    onPlaceOpening = viewModel::addOpeningToSelectedRoom,
-                    onRemoveOpening = viewModel::removeOpeningFromSelectedRoom,
-                    onCopyClipboard = ::copyPickListToClipboard,
-                    onExportCsv = ::shareCsvPickList,
-                    onExportJsonBackup = ::shareJsonBackup,
-                    onImportCsv = viewModel::importCsvText,
-                    onRestoreJson = viewModel::restoreJsonBackup,
-                    onExportPdfBid = ::shareBidPdf,
-                    onLaunchPhotoPicker = {
-                        photoPickerLauncher.launch(
-                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                        )
-                    },
-                    onAnalyzeSampleBlueprint = viewModel::analyzeSampleBlueprint,
-                    onApplyExtractedRooms = viewModel::applyExtractedAiRooms,
-                    onLaunchPurchase = viewModel::launchPurchase,
-                    onRestorePurchases = viewModel::restorePurchases,
-                    onSetDebugProPreview = viewModel::setDebugProPreview,
-                    onSignInGoogle = { viewModel.signInWithGoogle(this@MainActivity) },
-                    onSignOut = viewModel::signOut,
-                    onSyncCloud = viewModel::syncCloud,
-                    onUpdatePriceBook = viewModel::updatePriceBook,
-                    onSetDynamicColor = viewModel::setDynamicColor,
-                    onBannerShown = viewModel::clearBanner,
+                    actions = actions,
                 )
             }
         }

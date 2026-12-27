@@ -42,38 +42,42 @@ import com.northfield.studsheet.domain.RoomSpec
 import com.northfield.studsheet.ui.components.JobSwitcherDialog
 import com.northfield.studsheet.ui.components.WorkbenchSummaryHeader
 
+data class WorkbenchActions(
+    val onSelectTab: (WorkbenchTab) -> Unit,
+    val onSelectJob: (String) -> Unit,
+    val onCreateJob: (String, String) -> Unit,
+    val onDeleteActiveJob: () -> Unit,
+    val onSelectRoom: (String) -> Unit,
+    val onAddRoom: () -> Unit,
+    val onUpdateRoom: ((RoomSpec) -> RoomSpec) -> Unit,
+    val onDeleteRoom: (String) -> Unit,
+    val onPlaceOpening: (OpeningType, Double) -> Unit,
+    val onRemoveOpening: (String) -> Unit,
+    val onCopyClipboard: () -> Unit,
+    val onExportCsv: () -> Unit,
+    val onExportJsonBackup: () -> Unit,
+    val onImportCsv: (String) -> Unit,
+    val onRestoreJson: (String) -> Unit,
+    val onExportPdfBid: () -> Unit,
+    val onLaunchPhotoPicker: () -> Unit,
+    val onAnalyzeSampleBlueprint: () -> Unit,
+    val onApplyExtractedRooms: () -> Unit,
+    val onLaunchPurchase: (Activity, BillingPlan) -> Unit,
+    val onRestorePurchases: () -> Unit,
+    val onSetDebugProPreview: (Boolean) -> Unit,
+    val onSignInGoogle: () -> Unit,
+    val onSignOut: () -> Unit,
+    val onSyncCloud: () -> Unit,
+    val onUpdatePriceBook: (MaterialPriceBook) -> Unit,
+    val onSetDynamicColor: (Boolean) -> Unit,
+    val onBannerShown: () -> Unit,
+)
+
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun StudSheetWorkbenchApp(
     uiState: WorkbenchUiState,
-    onSelectTab: (WorkbenchTab) -> Unit,
-    onSelectJob: (String) -> Unit,
-    onCreateJob: (String, String) -> Unit,
-    onDeleteActiveJob: () -> Unit,
-    onSelectRoom: (String) -> Unit,
-    onAddRoom: () -> Unit,
-    onUpdateRoom: ((RoomSpec) -> RoomSpec) -> Unit,
-    onDeleteRoom: (String) -> Unit,
-    onPlaceOpening: (OpeningType, Double) -> Unit,
-    onRemoveOpening: (String) -> Unit,
-    onCopyClipboard: () -> Unit,
-    onExportCsv: () -> Unit,
-    onExportJsonBackup: () -> Unit,
-    onImportCsv: (String) -> Unit,
-    onRestoreJson: (String) -> Unit,
-    onExportPdfBid: () -> Unit,
-    onLaunchPhotoPicker: () -> Unit,
-    onAnalyzeSampleBlueprint: () -> Unit,
-    onApplyExtractedRooms: () -> Unit,
-    onLaunchPurchase: (Activity, BillingPlan) -> Unit,
-    onRestorePurchases: () -> Unit,
-    onSetDebugProPreview: (Boolean) -> Unit,
-    onSignInGoogle: () -> Unit,
-    onSignOut: () -> Unit,
-    onSyncCloud: () -> Unit,
-    onUpdatePriceBook: (MaterialPriceBook) -> Unit,
-    onSetDynamicColor: (Boolean) -> Unit,
-    onBannerShown: () -> Unit,
+    actions: WorkbenchActions,
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
@@ -84,7 +88,7 @@ fun StudSheetWorkbenchApp(
         val msg = uiState.statusBanner
         if (!msg.isNullOrBlank()) {
             snackbarHostState.showSnackbar(msg)
-            onBannerShown()
+            actions.onBannerShown()
         }
     }
 
@@ -99,12 +103,12 @@ fun StudSheetWorkbenchApp(
                 summary = uiState.summary,
                 isPro = uiState.entitlement.isPro,
                 onOpenJobSwitcher = { showJobDialog = true },
-                onQuickAddRoom = onAddRoom,
+                onQuickAddRoom = actions.onAddRoom,
             )
         },
         bottomBar = {
             if (!isExpandedWidth) {
-                WorkbenchBottomBar(activeTab = uiState.activeTab, onSelectTab = onSelectTab)
+                WorkbenchBottomBar(activeTab = uiState.activeTab, onSelectTab = actions.onSelectTab)
             }
         },
     ) { innerPadding ->
@@ -114,37 +118,10 @@ fun StudSheetWorkbenchApp(
                 .padding(innerPadding),
         ) {
             if (isExpandedWidth) {
-                WorkbenchSideRail(activeTab = uiState.activeTab, onSelectTab = onSelectTab)
+                WorkbenchSideRail(activeTab = uiState.activeTab, onSelectTab = actions.onSelectTab)
             }
-
             Box(modifier = Modifier.weight(1f)) {
-                WorkbenchTabContent(
-                    uiState = uiState,
-                    onSelectTab = onSelectTab,
-                    onSelectRoom = onSelectRoom,
-                    onAddRoom = onAddRoom,
-                    onUpdateRoom = onUpdateRoom,
-                    onDeleteRoom = onDeleteRoom,
-                    onPlaceOpening = onPlaceOpening,
-                    onRemoveOpening = onRemoveOpening,
-                    onCopyClipboard = onCopyClipboard,
-                    onExportCsv = onExportCsv,
-                    onExportJsonBackup = onExportJsonBackup,
-                    onImportCsv = onImportCsv,
-                    onRestoreJson = onRestoreJson,
-                    onExportPdfBid = onExportPdfBid,
-                    onLaunchPhotoPicker = onLaunchPhotoPicker,
-                    onAnalyzeSampleBlueprint = onAnalyzeSampleBlueprint,
-                    onApplyExtractedRooms = onApplyExtractedRooms,
-                    onLaunchPurchase = onLaunchPurchase,
-                    onRestorePurchases = onRestorePurchases,
-                    onSetDebugProPreview = onSetDebugProPreview,
-                    onSignInGoogle = onSignInGoogle,
-                    onSignOut = onSignOut,
-                    onSyncCloud = onSyncCloud,
-                    onUpdatePriceBook = onUpdatePriceBook,
-                    onSetDynamicColor = onSetDynamicColor,
-                )
+                WorkbenchTabContent(uiState = uiState, actions = actions)
             }
         }
     }
@@ -153,9 +130,9 @@ fun StudSheetWorkbenchApp(
         JobSwitcherDialog(
             jobs = uiState.jobs,
             activeJobId = uiState.activeJobId,
-            onSelectJob = onSelectJob,
-            onCreateJob = onCreateJob,
-            onDeleteActiveJob = onDeleteActiveJob,
+            onSelectJob = actions.onSelectJob,
+            onCreateJob = actions.onCreateJob,
+            onDeleteActiveJob = actions.onDeleteActiveJob,
             onDismiss = { showJobDialog = false },
         )
     }
@@ -164,69 +141,46 @@ fun StudSheetWorkbenchApp(
 @Composable
 private fun WorkbenchTabContent(
     uiState: WorkbenchUiState,
-    onSelectTab: (WorkbenchTab) -> Unit,
-    onSelectRoom: (String) -> Unit,
-    onAddRoom: () -> Unit,
-    onUpdateRoom: ((RoomSpec) -> RoomSpec) -> Unit,
-    onDeleteRoom: (String) -> Unit,
-    onPlaceOpening: (OpeningType, Double) -> Unit,
-    onRemoveOpening: (String) -> Unit,
-    onCopyClipboard: () -> Unit,
-    onExportCsv: () -> Unit,
-    onExportJsonBackup: () -> Unit,
-    onImportCsv: (String) -> Unit,
-    onRestoreJson: (String) -> Unit,
-    onExportPdfBid: () -> Unit,
-    onLaunchPhotoPicker: () -> Unit,
-    onAnalyzeSampleBlueprint: () -> Unit,
-    onApplyExtractedRooms: () -> Unit,
-    onLaunchPurchase: (Activity, BillingPlan) -> Unit,
-    onRestorePurchases: () -> Unit,
-    onSetDebugProPreview: (Boolean) -> Unit,
-    onSignInGoogle: () -> Unit,
-    onSignOut: () -> Unit,
-    onSyncCloud: () -> Unit,
-    onUpdatePriceBook: (MaterialPriceBook) -> Unit,
-    onSetDynamicColor: (Boolean) -> Unit,
+    actions: WorkbenchActions,
 ) {
     when (uiState.activeTab) {
         WorkbenchTab.TAKEOFF -> TakeoffBoardScreen(
             uiState = uiState,
-            onSelectRoom = onSelectRoom,
-            onAddRoom = onAddRoom,
-            onUpdateRoom = onUpdateRoom,
-            onDeleteRoom = onDeleteRoom,
-            onPlaceOpening = onPlaceOpening,
-            onRemoveOpening = onRemoveOpening,
+            onSelectRoom = actions.onSelectRoom,
+            onAddRoom = actions.onAddRoom,
+            onUpdateRoom = actions.onUpdateRoom,
+            onDeleteRoom = actions.onDeleteRoom,
+            onPlaceOpening = actions.onPlaceOpening,
+            onRemoveOpening = actions.onRemoveOpening,
         )
         WorkbenchTab.FRAMING -> FramingScreen(
             uiState = uiState,
-            onUpdateRoom = onUpdateRoom,
+            onUpdateRoom = actions.onUpdateRoom,
         )
         WorkbenchTab.FINISH -> FinishAndExportScreen(
             uiState = uiState,
-            onUpdateRoom = onUpdateRoom,
-            onCopyClipboard = onCopyClipboard,
-            onExportCsv = onExportCsv,
-            onExportJsonBackup = onExportJsonBackup,
-            onImportCsv = onImportCsv,
-            onRestoreJson = onRestoreJson,
-            onExportPdfBid = onExportPdfBid,
-            onOpenProUpgrade = { onSelectTab(WorkbenchTab.PRO_HUB) },
+            onUpdateRoom = actions.onUpdateRoom,
+            onCopyClipboard = actions.onCopyClipboard,
+            onExportCsv = actions.onExportCsv,
+            onExportJsonBackup = actions.onExportJsonBackup,
+            onImportCsv = actions.onImportCsv,
+            onRestoreJson = actions.onRestoreJson,
+            onExportPdfBid = actions.onExportPdfBid,
+            onOpenProUpgrade = { actions.onSelectTab(WorkbenchTab.PRO_HUB) },
         )
         WorkbenchTab.PRO_HUB -> ProAndSyncScreen(
             uiState = uiState,
-            onLaunchPhotoPicker = onLaunchPhotoPicker,
-            onAnalyzeSampleBlueprint = onAnalyzeSampleBlueprint,
-            onApplyExtractedRooms = onApplyExtractedRooms,
-            onLaunchPurchase = onLaunchPurchase,
-            onRestorePurchases = onRestorePurchases,
-            onSetDebugProPreview = onSetDebugProPreview,
-            onSignInGoogle = onSignInGoogle,
-            onSignOut = onSignOut,
-            onSyncCloud = onSyncCloud,
-            onUpdatePriceBook = onUpdatePriceBook,
-            onSetDynamicColor = onSetDynamicColor,
+            onLaunchPhotoPicker = actions.onLaunchPhotoPicker,
+            onAnalyzeSampleBlueprint = actions.onAnalyzeSampleBlueprint,
+            onApplyExtractedRooms = actions.onApplyExtractedRooms,
+            onLaunchPurchase = actions.onLaunchPurchase,
+            onRestorePurchases = actions.onRestorePurchases,
+            onSetDebugProPreview = actions.onSetDebugProPreview,
+            onSignInGoogle = actions.onSignInGoogle,
+            onSignOut = actions.onSignOut,
+            onSyncCloud = actions.onSyncCloud,
+            onUpdatePriceBook = actions.onUpdatePriceBook,
+            onSetDynamicColor = actions.onSetDynamicColor,
         )
     }
 }
