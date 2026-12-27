@@ -1,0 +1,31 @@
+appId: com.northfield.studsheet
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_tab_PRO_HUB"
+- scrollUntilVisible:
+    element:
+      id: "debug_pro_preview_switch"
+    direction: DOWN
+- tapOn:
+    id: "debug_pro_preview_switch"
+- scrollUntilVisible:
+    element:
+      id: "ai_sample_blueprint_btn"
+    direction: UP
+- tapOn:
+    id: "ai_sample_blueprint_btn"
+- extendedWaitUntil:
+    visible:
+      id: "ai_apply_rooms_btn"
+    timeout: 8000
+- scrollUntilVisible:
+    element:
+      id: "ai_apply_rooms_btn"
+    direction: DOWN
+- tapOn:
+    id: "ai_apply_rooms_btn"
+- assertVisible:
+    id: "metric_total_sheets"
+- takeScreenshot: "maestro-artifacts/03-pro-ai-floorplan-import"

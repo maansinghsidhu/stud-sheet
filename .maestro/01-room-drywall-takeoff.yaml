@@ -1,0 +1,23 @@
+appId: com.northfield.studsheet
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "metric_total_sheets"
+- scrollUntilVisible:
+    element:
+      id: "wall_elevation_canvas"
+    direction: DOWN
+- assertVisible:
+    id: "wall_elevation_canvas"
+- scrollUntilVisible:
+    element:
+      id: "sheet_size_4x8"
+    direction: DOWN
+- tapOn:
+    id: "sheet_size_4x8"
+- tapOn:
+    id: "add_room_button"
+- assertVisible:
+    id: "metric_total_sheets"
+- takeScreenshot: "maestro-artifacts/01-room-drywall-takeoff"

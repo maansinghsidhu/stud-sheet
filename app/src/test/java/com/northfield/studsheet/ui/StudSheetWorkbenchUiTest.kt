@@ -2,6 +2,7 @@ package com.northfield.studsheet.ui
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -48,6 +49,12 @@ class StudSheetWorkbenchUiTest {
         // Navigate to AI & Pro and toggle Debug Preview
         composeRule.onNodeWithTag("nav_tab_PRO_HUB").performClick()
         composeRule.onNodeWithTag("debug_pro_preview_switch").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5000) {
+            runCatching {
+                composeRule.onNodeWithTag("ai_sample_blueprint_btn").assertIsEnabled()
+                true
+            }.getOrDefault(false)
+        }
         composeRule.onNodeWithTag("ai_sample_blueprint_btn").performScrollTo().performClick()
 
         composeRule.waitUntil(timeoutMillis = 5000) {

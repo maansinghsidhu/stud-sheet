@@ -40,7 +40,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        handleIncomingIntent(intent)
+        if (savedInstanceState == null) {
+            handleIncomingIntent(intent)
+        }
 
         setContent {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -137,7 +139,10 @@ class MainActivity : ComponentActivity() {
             val content = withContext(Dispatchers.IO) {
                 runCatching {
                     contentResolver.openInputStream(uri)?.bufferedReader()?.use { reader ->
-                        reader.readText()
+                        val maxChars = 513 * 1024
+                        val buf = CharArray(maxChars)
+                        val count = reader.read(buf, 0, maxChars)
+                        if (count > 0) String(buf, 0, count) else ""
                     }
                 }.getOrNull()
             }

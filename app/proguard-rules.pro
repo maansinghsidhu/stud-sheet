@@ -21,8 +21,14 @@
 }
 
 # Room Database
--keep class * extends androidx.room.RoomDatabase
+-keep class * extends androidx.room.RoomDatabase {
+    void <init>();
+}
 -dontwarn androidx.room.paging.**
+
+# Credential Manager & Google ID
+-keep class androidx.credentials.** { *; }
+-keep class com.google.android.libraries.identity.googleid.** { *; }
 
 # Google Play Billing v8
 -keep class com.android.billingclient.api.** { *; }

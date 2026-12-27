@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.FolderOpen
@@ -25,10 +27,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -103,36 +106,32 @@ fun WorkbenchSummaryHeader(
 
 @Composable
 private fun SummaryMetricRow(summary: JobTakeoffSummary?) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        MatrixMetricTile(
-            label = "SHEETS",
-            value = "${summary?.totalSheets ?: 0}",
-            modifier = Modifier
-                .weight(1f)
-                .testTag("metric_total_sheets"),
-        )
-        MatrixMetricTile(
-            label = "MUD GAL",
-            value = String.format(Locale.US, "%.1f", summary?.totalMudGallons ?: 0.0),
-            modifier = Modifier
-                .weight(1f)
-                .testTag("metric_total_mud"),
-        )
-        MatrixMetricTile(
-            label = "STUDS",
-            value = "${summary?.totalStuds ?: 0}",
-            modifier = Modifier
-                .weight(1f)
-                .testTag("metric_total_studs"),
-        )
-        MatrixMetricTile(
-            label = "EST COST",
-            value = "$${String.format(Locale.US, "%.0f", summary?.totalCost?.totalCost ?: 0.0)}",
-            modifier = Modifier.weight(1f),
-        )
+    val isLargeFont = LocalDensity.current.fontScale >= 1.25f
+    val sheetsVal = "${summary?.totalSheets ?: 0}"
+    val mudVal = String.format(Locale.US, "%.1f", summary?.totalMudGallons ?: 0.0)
+    val studsVal = "${summary?.totalStuds ?: 0}"
+    val costVal = "$${String.format(Locale.US, "%.0f", summary?.totalCost?.totalCost ?: 0.0)}"
+    if (isLargeFont) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MatrixMetricTile("SHEETS", sheetsVal, Modifier.weight(1f).testTag("metric_total_sheets"))
+                MatrixMetricTile("MUD GAL", mudVal, Modifier.weight(1f).testTag("metric_total_mud"))
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MatrixMetricTile("STUDS", studsVal, Modifier.weight(1f).testTag("metric_total_studs"))
+                MatrixMetricTile("EST COST", costVal, Modifier.weight(1f))
+            }
+        }
+    } else {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            MatrixMetricTile("SHEETS", sheetsVal, Modifier.weight(1f).testTag("metric_total_sheets"))
+            MatrixMetricTile("MUD GAL", mudVal, Modifier.weight(1f).testTag("metric_total_mud"))
+            MatrixMetricTile("STUDS", studsVal, Modifier.weight(1f).testTag("metric_total_studs"))
+            MatrixMetricTile("EST COST", costVal, Modifier.weight(1f))
+        }
     }
 }
 
@@ -161,6 +160,7 @@ fun MatrixMetricTile(
                     style = TabularMetricLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -176,14 +176,17 @@ fun JobSwitcherDialog(
     onDeleteActiveJob: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var newJobName by remember { mutableStateOf("") }
-    var newClientName by remember { mutableStateOf("") }
+    var newJobName by rememberSaveable { mutableStateOf("") }
+    var newClientName by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Takeoff Jobs") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 jobs.forEach { job ->
                     JobListItemCard(
                         job = job,
@@ -273,7 +276,11 @@ private fun JobListItemCard(
                 Text(
                     text = job.clientName,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (selected) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
                 )
             }
         }
