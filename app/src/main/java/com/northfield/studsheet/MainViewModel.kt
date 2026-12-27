@@ -10,17 +10,12 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.northfield.studsheet.data.billing.BillingPlan
-import com.northfield.studsheet.data.billing.EntitlementRepository
 import com.northfield.studsheet.data.billing.EntitlementState
 import com.northfield.studsheet.data.export.PdfBidExporter
 import com.northfield.studsheet.data.firebase.AiExtractionResult
-import com.northfield.studsheet.data.firebase.BlueprintAiExtractor
-import com.northfield.studsheet.data.firebase.CloudSyncRepository
 import com.northfield.studsheet.data.firebase.CloudSyncState
 import com.northfield.studsheet.data.local.AiHistoryEntity
 import com.northfield.studsheet.data.local.JobEntity
-import com.northfield.studsheet.data.local.StudSheetPreferences
-import com.northfield.studsheet.data.repository.StudSheetRepository
 import com.northfield.studsheet.domain.CsvImportResult
 import com.northfield.studsheet.domain.FramingMaterial
 import com.northfield.studsheet.domain.JobBackupPayload
@@ -77,14 +72,16 @@ data class WorkbenchUiState(
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainViewModel(
-    private val appContext: Context,
+    app: StudSheetApp,
     private val savedStateHandle: SavedStateHandle,
-    private val repository: StudSheetRepository,
-    private val preferences: StudSheetPreferences,
-    private val entitlementRepository: EntitlementRepository,
-    private val aiExtractor: BlueprintAiExtractor,
-    private val cloudSyncRepository: CloudSyncRepository,
 ) : ViewModel() {
+
+    private val appContext = app.applicationContext
+    private val repository = app.repository
+    private val preferences = app.preferences
+    private val entitlementRepository = app.entitlementRepository
+    private val aiExtractor = app.aiExtractor
+    private val cloudSyncRepository = app.cloudSyncRepository
 
     private val _uiState = MutableStateFlow(
         WorkbenchUiState(
@@ -515,13 +512,8 @@ class MainViewModel(
                     extras: CreationExtras,
                 ): T =
                     MainViewModel(
-                        appContext = app.applicationContext,
+                        app = app,
                         savedStateHandle = extras.createSavedStateHandle(),
-                        repository = app.repository,
-                        preferences = app.preferences,
-                        entitlementRepository = app.entitlementRepository,
-                        aiExtractor = app.aiExtractor,
-                        cloudSyncRepository = app.cloudSyncRepository,
                     ) as T
             }
     }
