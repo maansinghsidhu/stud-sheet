@@ -22,7 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.northfield.studsheet.R
 import com.northfield.studsheet.WorkbenchUiState
 import com.northfield.studsheet.domain.FramingMaterial
 import com.northfield.studsheet.domain.FramingResult
@@ -49,7 +51,7 @@ fun FramingScreen(
     ) {
         if (selected == null) {
             Text(
-                "Add a room in Board & Grid to compute stud framing.",
+                stringResource(R.string.framing_empty),
                 style = MaterialTheme.typography.bodyLarge,
             )
             return@Column
@@ -80,9 +82,12 @@ private fun FramingSpecSelectorCard(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Stud Framing Spec — ${room.name}", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.framing_spec_title, room.name),
+                style = MaterialTheme.typography.titleMedium,
+            )
 
-            Text("Material & Gauge", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.framing_material_label), style = MaterialTheme.typography.labelLarge)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FramingMaterial.entries.forEach { mat ->
                     FilterChip(
@@ -108,7 +113,7 @@ private fun FramingSpecSelectorCard(
                 }
             }
 
-            Text("On-Center Stud Spacing", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.framing_spacing_label), style = MaterialTheme.typography.labelLarge)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StudSpacing.entries.forEach { spacing ->
                     FilterChip(
@@ -124,7 +129,7 @@ private fun FramingSpecSelectorCard(
             }
 
             if (!room.framingMaterial.isSteel) {
-                Text("Top Plate Configuration", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.framing_top_plate_label), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(TopPlateMode.DOUBLE_TOP_PLATE, TopPlateMode.SINGLE_TOP_PLATE).forEach { mode ->
                         FilterChip(
@@ -158,21 +163,33 @@ private fun FramingBreakdownGrid(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                text = "Room Stud & Plate Schedule (${room.framingMaterial.depthLabel})",
+                text = stringResource(R.string.framing_schedule_fmt, room.framingMaterial.depthLabel),
                 style = MaterialTheme.typography.titleMedium,
             )
 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FramingCell("TOTAL STUDS", "${framing.totalStuds}", Modifier.weight(1f))
-                FramingCell("COMMON + CORNERS", "${framing.commonStuds}", Modifier.weight(1f))
+                FramingCell(stringResource(R.string.framing_total_studs), "${framing.totalStuds}", Modifier.weight(1f))
+                FramingCell(
+                    stringResource(R.string.framing_common_corners),
+                    "${framing.commonStuds}",
+                    Modifier.weight(1f),
+                )
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FramingCell("KING STUDS", "${framing.kingStuds}", Modifier.weight(1f))
-                FramingCell("JACK / TRIMMER", "${framing.jackStuds}", Modifier.weight(1f))
+                FramingCell(stringResource(R.string.framing_king_studs), "${framing.kingStuds}", Modifier.weight(1f))
+                FramingCell(stringResource(R.string.framing_jack_studs), "${framing.jackStuds}", Modifier.weight(1f))
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FramingCell("CRIPPLE STUDS", "${framing.crippleStuds}", Modifier.weight(1f))
-                FramingCell("10' PLATES/TRACK", "${framing.plateOrTrackSticks10Ft} sticks", Modifier.weight(1f))
+                FramingCell(
+                    stringResource(R.string.framing_cripple_studs),
+                    "${framing.crippleStuds}",
+                    Modifier.weight(1f),
+                )
+                FramingCell(
+                    stringResource(R.string.framing_plates_track),
+                    "${framing.plateOrTrackSticks10Ft} sticks",
+                    Modifier.weight(1f),
+                )
             }
 
             Surface(
@@ -185,12 +202,12 @@ private fun FramingBreakdownGrid(
                     val topLf = String.format(Locale.US, "%.1f", framing.topPlateOrTrackLf)
                     val hdrLf = String.format(Locale.US, "%.1f", framing.headerLinearFt)
                     Text(
-                        text = "Header Lumber / Box Track: $hdrLf lin ft",
+                        text = stringResource(R.string.framing_header_fmt, hdrLf),
                         style = TabularMetricMedium,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
                     Text(
-                        text = "Bottom Plate/Track: $btmLf lf  •  Top Plate/Track: $topLf lf",
+                        text = stringResource(R.string.framing_plates_summary_fmt, btmLf, topLf),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                     )
@@ -210,7 +227,7 @@ private fun JobFramingTotalsCard(uiState: WorkbenchUiState) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Whole-Job Framing Totals", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.framing_job_totals_title), style = MaterialTheme.typography.titleMedium)
             Text(
                 text = "${summary.totalStuds} total studs  •  " +
                     "${summary.totalPlateSticks10Ft} x 10' plates/track  •  " +
@@ -218,7 +235,10 @@ private fun JobFramingTotalsCard(uiState: WorkbenchUiState) {
                 style = TabularMetricMedium,
             )
             Text(
-                text = "Estimated Framing Cost: $${String.format(Locale.US, "%.2f", summary.totalCost.framingCost)}",
+                text = stringResource(
+                    R.string.framing_job_cost_fmt,
+                    String.format(Locale.US, "%.2f", summary.totalCost.framingCost),
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

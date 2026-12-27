@@ -31,7 +31,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.northfield.studsheet.R
 import com.northfield.studsheet.WorkbenchUiState
 import com.northfield.studsheet.domain.CornerBeadStick
 import com.northfield.studsheet.domain.FinishMaterialResult
@@ -88,9 +90,9 @@ fun FinishAndExportScreen(
 
     if (showCsvDialog) {
         TextImportDialog(
-            title = "Import CSV Room Schedule",
-            hint = "Room,LengthFt,WidthFt,CeilingFt,Doors\nOffice,14,12,9,1",
-            confirmLabel = "Import Rooms",
+            title = stringResource(R.string.dialog_import_csv_title),
+            hint = stringResource(R.string.dialog_import_csv_hint),
+            confirmLabel = stringResource(R.string.btn_import_rooms),
             onConfirm = {
                 onImportCsv(it)
                 showCsvDialog = false
@@ -101,9 +103,9 @@ fun FinishAndExportScreen(
 
     if (showJsonDialog) {
         TextImportDialog(
-            title = "Restore StudSheet JSON Backup",
-            hint = "Paste exported StudSheet JSON backup payload...",
-            confirmLabel = "Restore Job",
+            title = stringResource(R.string.dialog_restore_json_title),
+            hint = stringResource(R.string.dialog_restore_json_hint),
+            confirmLabel = stringResource(R.string.btn_restore_job),
             onConfirm = {
                 onRestoreJson(it)
                 showJsonDialog = false
@@ -127,7 +129,10 @@ private fun UsgFinishConfigCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("USG Joint Compound & Tape — ${room.name}", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.finish_title_fmt, room.name),
+                style = MaterialTheme.typography.titleMedium,
+            )
 
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 UsgFinishLevel.entries.forEach { level ->
@@ -163,7 +168,7 @@ private fun UsgFinishConfigCard(
                     FilterChip(
                         selected = room.cornerBeadStick == stick,
                         onClick = { onUpdateRoom { it.copy(cornerBeadStick = stick) } },
-                        label = { Text("Bead ${stick.label}") },
+                        label = { Text(stringResource(R.string.finish_bead_fmt, stick.label)) },
                     )
                 }
             }
@@ -193,28 +198,28 @@ private fun FinishQuantitiesCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Finish Material Takeoff", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.finish_takeoff_title), style = MaterialTheme.typography.titleMedium)
 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FinishMetricBox(
-                    label = "MUD (${finish.buckets45Gal} x 4.5gal)",
+                    label = stringResource(R.string.finish_mud_label, finish.buckets45Gal),
                     value = "${String.format(Locale.US, "%.1f", finish.mudGallons)} gal",
                     modifier = Modifier.weight(1f),
                 )
                 FinishMetricBox(
-                    label = "TAPE (${room.tapeType.label})",
+                    label = stringResource(R.string.finish_tape_label, room.tapeType.label),
                     value = "${finish.tapeRolls} rolls",
                     modifier = Modifier.weight(1f),
                 )
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FinishMetricBox(
-                    label = "CORNER BEAD (${room.cornerBeadStick.label})",
+                    label = stringResource(R.string.finish_bead_label, room.cornerBeadStick.label),
                     value = "${finish.cornerBeadSticks} sticks",
                     modifier = Modifier.weight(1f),
                 )
                 FinishMetricBox(
-                    label = "SCREWS (${finish.screwBoxes5Lb} x 5lb)",
+                    label = stringResource(R.string.finish_screws_label, finish.screwBoxes5Lb),
                     value = "${finish.screwCount}",
                     modifier = Modifier.weight(1f),
                 )
@@ -265,7 +270,7 @@ private fun SupplyHouseExportCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Supply House Pick-List & Client Bid", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.export_section_title), style = MaterialTheme.typography.titleMedium)
 
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -275,25 +280,25 @@ private fun SupplyHouseExportCard(
                     onClick = onCopyClipboard,
                     modifier = Modifier.testTag("copy_picklist_btn"),
                 ) {
-                    Text("Copy Pick-List")
+                    Text(stringResource(R.string.btn_copy_picklist))
                 }
                 OutlinedButton(
                     onClick = onExportCsv,
                     modifier = Modifier.testTag("export_csv_btn"),
                 ) {
-                    Text("Share CSV")
+                    Text(stringResource(R.string.btn_share_csv))
                 }
                 OutlinedButton(
                     onClick = onOpenCsvImport,
                     modifier = Modifier.testTag("import_csv_btn"),
                 ) {
-                    Text("Import CSV")
+                    Text(stringResource(R.string.btn_import_csv))
                 }
                 OutlinedButton(onClick = onExportJsonBackup) {
-                    Text("Share JSON")
+                    Text(stringResource(R.string.btn_share_json))
                 }
                 OutlinedButton(onClick = onOpenJsonRestore) {
-                    Text("Restore JSON")
+                    Text(stringResource(R.string.btn_restore_json))
                 }
             }
 
@@ -304,11 +309,9 @@ private fun SupplyHouseExportCard(
             ) {
                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = if (isPro) {
-                            "Pro Bid Proposal PDF Ready"
-                        } else {
-                            "Pro Feature: Branded Client PDF Bid Proposal"
-                        },
+                        text = stringResource(
+                            if (isPro) R.string.pdf_ready_title else R.string.pdf_locked_title,
+                        ),
                         style = TabularMetricMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
@@ -316,7 +319,11 @@ private fun SupplyHouseExportCard(
                         onClick = if (isPro) onExportPdfBid else onOpenProUpgrade,
                         modifier = Modifier.testTag("export_pdf_btn"),
                     ) {
-                        Text(if (isPro) "Export Client Bid PDF" else "Unlock Pro for PDF Bid")
+                        Text(
+                            stringResource(
+                                if (isPro) R.string.btn_export_pdf else R.string.btn_unlock_pdf,
+                            ),
+                        )
                     }
                 }
             }
@@ -355,7 +362,7 @@ private fun TextImportDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.btn_cancel))
             }
         },
     )

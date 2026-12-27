@@ -37,19 +37,21 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.northfield.studsheet.R
 import com.northfield.studsheet.domain.HangOrientation
 import com.northfield.studsheet.domain.OpeningType
 import com.northfield.studsheet.domain.RoomSpec
 import com.northfield.studsheet.domain.RoughOpening
 import kotlin.math.ceil
 
-private enum class CanvasTapMode(val label: String) {
-    INSPECT("Inspect / Remove"),
-    PLACE_DOOR("+ Door (3x6'8\")"),
-    PLACE_WINDOW("+ Window (4x4')"),
+private enum class CanvasTapMode(val labelRes: Int) {
+    INSPECT(R.string.canvas_tap_inspect),
+    PLACE_DOOR(R.string.canvas_tap_door),
+    PLACE_WINDOW(R.string.canvas_tap_window),
 }
 
 private data class CanvasGeometry(
@@ -87,7 +89,7 @@ fun WallElevationGridSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Wall Elevation & Sheet Grid", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.canvas_title), style = MaterialTheme.typography.titleMedium)
                     Text(
                         text = "${room.lengthFt.toInt()}' W x ${room.ceilingHeightFt.toInt()}' H • " +
                             "${room.sheetSize.label} (${effectiveOrientation.label}) • ${room.studSpacing.label}",
@@ -99,22 +101,13 @@ fun WallElevationGridSection(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                CanvasTapMode.entries.forEach { mode ->
-                    FilterChip(
-                        selected = tapMode == mode,
-                        onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            tapMode = mode
-                        },
-                        label = { Text(mode.label) },
-                        modifier = Modifier.testTag("canvas_mode_${mode.name}"),
-                    )
-                }
-            }
+            CanvasTapModeSelector(
+                tapMode = tapMode,
+                onSelect = { mode ->
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    tapMode = mode
+                },
+            )
 
             Spacer(modifier = Modifier.height(10.dp))
 
@@ -139,9 +132,30 @@ fun WallElevationGridSection(
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Tap the wall grid above to place doors/windows or tap an opening in Inspect mode to remove.",
+                text = stringResource(R.string.canvas_hint),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CanvasTapModeSelector(
+    tapMode: CanvasTapMode,
+    onSelect: (CanvasTapMode) -> Unit,
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        CanvasTapMode.entries.forEach { mode ->
+            FilterChip(
+                selected = tapMode == mode,
+                onClick = { onSelect(mode) },
+                label = { Text(stringResource(mode.labelRes)) },
+                modifier = Modifier.testTag("canvas_mode_${mode.name}"),
             )
         }
     }
@@ -158,6 +172,8 @@ private fun WallElevationGridCanvas(
     val wallLenFt = room.lengthFt.coerceIn(4.0, 120.0).toFloat()
     val wallHtFt = room.ceilingHeightFt.coerceIn(6.0, 24.0).toFloat()
 
+    val canvasDesc = stringResource(R.string.canvas_cd_template, room.name)
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -165,7 +181,7 @@ private fun WallElevationGridCanvas(
             .background(gridBg, RoundedCornerShape(12.dp))
             .border(1.dp, borderColor, RoundedCornerShape(12.dp))
             .semantics {
-                contentDescription = "Interactive wall elevation blueprint grid for ${room.name}"
+                contentDescription = canvasDesc
             }
             .testTag("wall_elevation_canvas")
             .pointerInput(room.id, wallLenFt) {

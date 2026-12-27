@@ -36,9 +36,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.northfield.studsheet.BuildConfig
+import com.northfield.studsheet.R
 import com.northfield.studsheet.WorkbenchUiState
 import com.northfield.studsheet.data.billing.BillingPlan
 import com.northfield.studsheet.domain.MaterialPriceBook
@@ -129,10 +131,9 @@ private fun AiBlueprintSection(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("AI Floorplan & Wall Photo Extractor", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.ai_section_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "Powered by Firebase AI Logic (gemini-2.5-flash). Pick a floorplan or framed wall " +
-                    "photo via zero-permission Photo Picker to extract room lengths, heights, and openings.",
+                text = stringResource(R.string.ai_section_desc),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -146,14 +147,18 @@ private fun AiBlueprintSection(
                     enabled = isPro && !uiState.isAnalyzingAi,
                     modifier = Modifier.testTag("ai_photo_picker_btn"),
                 ) {
-                    Text(if (isPro) "Pick Blueprint Photo" else "Pro Required for AI")
+                    Text(
+                        stringResource(
+                            if (isPro) R.string.btn_pick_blueprint else R.string.btn_pro_required_ai,
+                        ),
+                    )
                 }
                 OutlinedButton(
                     onClick = onAnalyzeSampleBlueprint,
                     enabled = isPro && !uiState.isAnalyzingAi,
                     modifier = Modifier.testTag("ai_sample_blueprint_btn"),
                 ) {
-                    Text("Run Sample Blueprint")
+                    Text(stringResource(R.string.btn_run_sample_blueprint))
                 }
             }
 
@@ -163,38 +168,46 @@ private fun AiBlueprintSection(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     CircularProgressIndicator()
-                    Text("Extracting room schedule...", style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.ai_extracting), style = MaterialTheme.typography.bodyMedium)
                 }
             }
 
             uiState.latestAiResult?.let { ai ->
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(
-                            text = ai.summaryNote,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                        ai.rooms.forEach { r ->
-                            Text(
-                                text = "• ${r.name}: ${r.lengthFt.toInt()}' x ${r.widthFt.toInt()}' " +
-                                    "(${r.openings.size} openings)",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            )
-                        }
-                        Button(
-                            onClick = onApplyExtractedRooms,
-                            modifier = Modifier.testTag("ai_apply_rooms_btn"),
-                        ) {
-                            Text("Add ${ai.rooms.size} Room(s) to Job")
-                        }
-                    }
-                }
+                AiExtractedPreviewCard(ai = ai, onApplyExtractedRooms = onApplyExtractedRooms)
+            }
+        }
+    }
+}
+
+@Composable
+private fun AiExtractedPreviewCard(
+    ai: com.northfield.studsheet.data.firebase.AiExtractionResult,
+    onApplyExtractedRooms: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.primaryContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                text = ai.summaryNote,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            ai.rooms.forEach { r ->
+                Text(
+                    text = "• ${r.name}: ${r.lengthFt.toInt()}' x ${r.widthFt.toInt()}' " +
+                        "(${r.openings.size} openings)",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
+            Button(
+                onClick = onApplyExtractedRooms,
+                modifier = Modifier.testTag("ai_apply_rooms_btn"),
+            ) {
+                Text(stringResource(R.string.btn_add_extracted_rooms, ai.rooms.size))
             }
         }
     }
@@ -218,7 +231,7 @@ private fun ProBillingSection(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("StudSheet Pro — Google Play Billing", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.billing_section_title), style = MaterialTheme.typography.titleMedium)
             Text(
                 text = ent.statusMessage,
                 style = MaterialTheme.typography.bodyMedium,
@@ -240,7 +253,7 @@ private fun ProBillingSection(
                 onClick = onRestorePurchases,
                 modifier = Modifier.testTag("restore_purchases_btn"),
             ) {
-                Text("Restore Purchases")
+                Text(stringResource(R.string.btn_restore_purchases))
             }
 
             if (ent.isDebugPreviewAllowed) {
@@ -250,9 +263,9 @@ private fun ProBillingSection(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Debug/QA Pro Preview Switch", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.debug_preview_title), style = MaterialTheme.typography.titleSmall)
                         Text(
-                            "Offline verification toggle (debug builds only)",
+                            stringResource(R.string.debug_preview_sub),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -292,7 +305,11 @@ private fun BillingPlanRowCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = if (plan.isBestValue) "${plan.title} • BEST VALUE" else plan.title,
+                    text = if (plan.isBestValue) {
+                        stringResource(R.string.billing_best_value_fmt, plan.title)
+                    } else {
+                        plan.title
+                    },
                     style = MaterialTheme.typography.titleSmall,
                 )
                 Text(text = price, style = TabularMetricMedium)
@@ -302,7 +319,7 @@ private fun BillingPlanRowCard(
                 enabled = enabled,
                 modifier = Modifier.testTag("buy_${plan.productId}"),
             ) {
-                Text(if (isPro) "Active" else "Select")
+                Text(stringResource(if (isPro) R.string.btn_active else R.string.btn_select))
             }
         }
     }
@@ -327,7 +344,7 @@ private fun CloudSyncAndSettingsSection(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Cloud Crew Sync & Preferences", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.sync_section_title), style = MaterialTheme.typography.titleMedium)
             Text(
                 text = sync.statusMessage,
                 style = MaterialTheme.typography.bodyMedium,
@@ -337,17 +354,17 @@ private fun CloudSyncAndSettingsSection(
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (sync.signedInUid == null) {
                     OutlinedButton(onClick = onSignInGoogle) {
-                        Text("Optional Google Sign-In")
+                        Text(stringResource(R.string.btn_google_signin))
                     }
                 } else {
                     Button(
                         onClick = onSyncCloud,
                         enabled = uiState.entitlement.isPro && !sync.isSyncing,
                     ) {
-                        Text("Sync Jobs Now")
+                        Text(stringResource(R.string.btn_sync_jobs))
                     }
                     OutlinedButton(onClick = onSignOut) {
-                        Text("Sign Out")
+                        Text(stringResource(R.string.btn_sign_out))
                     }
                 }
 
@@ -356,7 +373,7 @@ private fun CloudSyncAndSettingsSection(
                     enabled = uiState.entitlement.isPro,
                     modifier = Modifier.testTag("edit_price_book_btn"),
                 ) {
-                    Text("Custom Price Book")
+                    Text(stringResource(R.string.btn_custom_price_book))
                 }
             }
 
@@ -365,7 +382,7 @@ private fun CloudSyncAndSettingsSection(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Material You Dynamic Color", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.toggle_dynamic_color), style = MaterialTheme.typography.bodyMedium)
                 Switch(
                     checked = uiState.useDynamicColor,
                     onCheckedChange = onSetDynamicColor,
@@ -374,7 +391,7 @@ private fun CloudSyncAndSettingsSection(
             }
 
             TextButton(onClick = onOpenPrivacyPolicy) {
-                Text("Privacy Policy (${BuildConfig.FIREBASE_PROJECT_ID})")
+                Text(stringResource(R.string.btn_privacy_policy_fmt, BuildConfig.FIREBASE_PROJECT_ID))
             }
         }
     }
@@ -397,16 +414,16 @@ private fun PriceBookEditorDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Custom Supply House Prices") },
+        title = { Text(stringResource(R.string.dialog_price_book_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                PriceField("Drywall Sheet ($)", sheetPrice) { sheetPrice = it }
-                PriceField("4.5 Gal Mud Bucket ($)", mudPrice) { mudPrice = it }
-                PriceField("Wood Stud ($)", woodStudPrice) { woodStudPrice = it }
-                PriceField("Steel Stud ($)", steelStudPrice) { steelStudPrice = it }
+                PriceField(stringResource(R.string.price_label_sheet), sheetPrice) { sheetPrice = it }
+                PriceField(stringResource(R.string.price_label_mud), mudPrice) { mudPrice = it }
+                PriceField(stringResource(R.string.price_label_wood_stud), woodStudPrice) { woodStudPrice = it }
+                PriceField(stringResource(R.string.price_label_steel_stud), steelStudPrice) { steelStudPrice = it }
             }
         },
         confirmButton = {
@@ -422,11 +439,11 @@ private fun PriceBookEditorDialog(
                     )
                 },
             ) {
-                Text("Save Prices")
+                Text(stringResource(R.string.btn_save_prices))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.btn_cancel)) }
         },
     )
 }

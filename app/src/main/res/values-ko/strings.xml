@@ -1,11 +1,135 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">StudSheet</string>
-    <string name="shortcut_new_room_short">새 공간</string>
-    <string name="shortcut_new_room_long">새 석고보드 공간</string>
-    <string name="shortcut_metal_stud_short">스틸 스터드</string>
-    <string name="shortcut_metal_stud_long">경량 철골 벽체</string>
-    <string name="shortcut_mud_check_short">퍼티 확인</string>
-    <string name="shortcut_mud_check_long">퍼티 및 테이프 확인</string>
-    <string name="widget_description">활성 작업의 석고보드 매수, 퍼티 용량, 스터드 수량을 표시합니다.</string>
+    <string name="shortcut_new_room_short">새 방</string>
+    <string name="shortcut_new_room_long">새 석고보드 방</string>
+    <string name="shortcut_metal_stud_short">경량 스터드</string>
+    <string name="shortcut_metal_stud_long">경량 스터드 벽</string>
+    <string name="shortcut_mud_check_short">퍼티 점검</string>
+    <string name="shortcut_mud_check_long">퍼티 &amp; 테이프 점검</string>
+    <string name="widget_description">현재 견적에 대한 실시간 석고보드, 퍼티 및 스터드 수량 집계.</string>
+
+    <string name="tab_takeoff">보드 &amp; 그리드</string>
+    <string name="tab_framing">프레이밍</string>
+    <string name="tab_finish">퍼티 &amp; 내보내기</string>
+    <string name="tab_pro_hub">AI &amp; 프로</string>
+
+    <string name="header_default_job">StudSheet 견적</string>
+    <string name="header_pro_badge">PRO</string>
+    <string name="header_add_room">방</string>
+    <string name="cd_switch_job">작업 전환</string>
+    <string name="cd_add_room">방 추가</string>
+    <string name="metric_sheets">보드 장수</string>
+    <string name="metric_mud_gal">퍼티(갤런)</string>
+    <string name="metric_studs">스터드 개수</string>
+    <string name="metric_est_cost">예상 비용</string>
+    <string name="widget_header_rooms">STUDSHEET • %1$d 개 방</string>
+    <string name="widget_mud_short">퍼티</string>
+
+    <string name="dialog_jobs_title">견적 작업 목록</string>
+    <string name="dialog_new_job_name">새 작업 이름</string>
+    <string name="dialog_client_optional">클라이언트 / 원청 (선택사항)</string>
+    <string name="btn_create_job">작업 생성</string>
+    <string name="btn_done">완료</string>
+    <string name="btn_delete_current">현재 작업 삭제</string>
+    <string name="btn_close">닫기</string>
+    <string name="btn_cancel">취소</string>
+
+    <string name="canvas_title">벽면 입면도 &amp; 보드 그리드</string>
+    <string name="canvas_hint">상단 벽 그리드를 탭하여 문/창문을 배치하거나, 검사 모드에서 개구부를 탭하여 제거하세요.</string>
+    <string name="canvas_tap_inspect">검사 / 제거</string>
+    <string name="canvas_tap_door">+ 문 (3x6\'8\")</string>
+    <string name="canvas_tap_window">+ 창문 (4x4\')</string>
+    <string name="canvas_cd_template">%1$s 용 대화형 벽면 입면도 도면 그리드</string>
+
+    <string name="btn_add_room_chip">+ 방 추가</string>
+    <string name="empty_rooms_title">아직 이 견적에 방이 없습니다</string>
+    <string name="empty_rooms_body">방 또는 칸막이 벽을 추가하여 엇갈린 석고보드, 퍼티 버킷 및 스터드 프레이밍을 생성하세요.</string>
+    <string name="btn_add_first_room">첫 번째 방 추가</string>
+    <string name="label_room_wall">방 / 벽 라벨</string>
+    <string name="cd_delete_room">방 삭제</string>
+    <string name="label_length_ft">길이 (ft)</string>
+    <string name="label_width_off">너비 (off)</string>
+    <string name="label_width_ft">너비 (ft)</string>
+    <string name="label_ceiling_ft">천장 높이 (ft)</string>
+    <string name="toggle_single_wall">단일 칸막이 벽만</string>
+    <string name="toggle_include_ceiling">천장 석고보드 포함</string>
+    <string name="section_board_hang">보드 크기 &amp; 부착 최적화</string>
+    <string name="waste_allowance_fmt" formatted="false">로스율: %1$d%% (순수 %2$d + 로스 %3$d = 총 %4$d 장)</string>
+    <string name="horiz_vs_vert_fmt">가로 vs 세로 매트릭스: 가로 %1$d장 vs 세로 %2$d장</string>
+    <string name="section_openings_fmt">개구부 (%1$d)</string>
+    <string name="deducted_sqft_fmt">-%1$s 평방피트 공제됨</string>
+    <string name="toggle_deduct_all_fmt">모든 개구부 공제 (그 외 &gt;= %1$d 평방피트)</string>
+    <string name="btn_add_door">+ 3x6\'8\" 문</string>
+    <string name="btn_add_window">+ 4x4\' 창문</string>
+    <string name="cd_remove_opening">%1$s 제거</string>
+
+    <string name="framing_empty">스터드 프레이밍을 계산하려면 보드 &amp; 그리드에서 방을 추가하세요.</string>
+    <string name="framing_spec_title">스터드 프레이밍 사양 — %1$s</string>
+    <string name="framing_material_label">자재 &amp; 게이지</string>
+    <string name="framing_spacing_label">중심간 스터드 간격</string>
+    <string name="framing_top_plate_label">상단 플레이트 구성</string>
+    <string name="framing_schedule_fmt">방 스터드 &amp; 플레이트 일정 (%1$s)</string>
+    <string name="framing_total_studs">총 스터드 수</string>
+    <string name="framing_common_corners">일반 + 코너</string>
+    <string name="framing_king_studs">킹 스터드</string>
+    <string name="framing_jack_studs">잭 / 트리머</string>
+    <string name="framing_cripple_studs">크리플 스터드</string>
+    <string name="framing_plates_track">10\' 플레이트/트랙</string>
+    <string name="framing_header_fmt">헤더 목재 / 박스 트랙: %1$s 리니어 피트</string>
+    <string name="framing_plates_summary_fmt">하단 플레이트/트랙: %1$s lf  •  상단 플레이트/트랙: %2$s lf</string>
+    <string name="framing_job_totals_title">전체 작업 프레이밍 합계</string>
+    <string name="framing_job_cost_fmt">예상 프레이밍 비용: $%1$s</string>
+
+    <string name="finish_title_fmt">USG 조인트 컴파운드 &amp; 테이프 — %1$s</string>
+    <string name="finish_bead_fmt">코너 비드 %1$s</string>
+    <string name="finish_takeoff_title">마감재 자재 견적</string>
+    <string name="finish_mud_label">퍼티 (%1$d x 4.5갤런)</string>
+    <string name="finish_tape_label">테이프 (%1$s)</string>
+    <string name="finish_bead_label">코너 비드 (%1$s)</string>
+    <string name="finish_screws_label">나사 (%1$d x 5파운드)</string>
+    <string name="export_section_title">자재 수령 목록 &amp; 클라이언트 입찰</string>
+    <string name="btn_copy_picklist">수령 목록 복사</string>
+    <string name="btn_share_csv">CSV 공유</string>
+    <string name="btn_import_csv">CSV 가져오기</string>
+    <string name="btn_share_json">JSON 공유</string>
+    <string name="btn_restore_json">JSON 복원</string>
+    <string name="pdf_ready_title">프로 입찰 제안서 PDF 준비 완료</string>
+    <string name="pdf_locked_title">프로 기능: 브랜드화된 클라이언트 PDF 입찰 제안서</string>
+    <string name="btn_export_pdf">클라이언트 입찰 PDF 내보내기</string>
+    <string name="btn_unlock_pdf">PDF 입찰을 위해 Pro 잠금 해제</string>
+    <string name="dialog_import_csv_title">CSV 방 일정 가져오기</string>
+    <string name="dialog_import_csv_hint">Room,LengthFt,WidthFt,CeilingFt,Doors\nOffice,14,12,9,1</string>
+    <string name="btn_import_rooms">방 가져오기</string>
+    <string name="dialog_restore_json_title">StudSheet JSON 백업 복원</string>
+    <string name="dialog_restore_json_hint">내보낸 StudSheet JSON 백업 페이로드 붙여넣기...</string>
+    <string name="btn_restore_job">작업 복원</string>
+
+    <string name="ai_section_title">AI 평면도 &amp; 벽 사진 추출기</string>
+    <string name="ai_section_desc">Firebase AI Logic (gemini-2.5-flash) 구동. 권한 없는 사진 선택기를 통해 평면도나 프레임 벽 사진을 선택하여 방 길이, 높이, 개구부를 추출하세요.</string>
+    <string name="btn_pick_blueprint">도면 사진 선택</string>
+    <string name="btn_pro_required_ai">AI 기능에는 Pro가 필요합니다</string>
+    <string name="btn_run_sample_blueprint">샘플 도면 실행</string>
+    <string name="ai_extracting">방 일정을 추출하는 중...</string>
+    <string name="btn_add_extracted_rooms">%1$d개 방을 작업에 추가</string>
+    <string name="billing_section_title">StudSheet Pro — Google Play 결제</string>
+    <string name="billing_best_value_fmt">%1$s • 최고의 가치</string>
+    <string name="btn_active">활성</string>
+    <string name="btn_select">선택</string>
+    <string name="btn_restore_purchases">구매 복원</string>
+    <string name="debug_preview_title">디버그/QA Pro 미리보기 스위치</string>
+    <string name="debug_preview_sub">오프라인 검증 토글 (디버그 빌드 전용)</string>
+    <string name="sync_section_title">클라우드 팀 동기화 &amp; 환경설정</string>
+    <string name="btn_google_signin">선택적 Google 로그인</string>
+    <string name="btn_sync_jobs">지금 작업 동기화</string>
+    <string name="btn_sign_out">로그아웃</string>
+    <string name="btn_custom_price_book">사용자 정의 가격표</string>
+    <string name="toggle_dynamic_color">Material You 동적 색상</string>
+    <string name="btn_privacy_policy_fmt">개인정보 처리방침 (%1$s)</string>
+    <string name="dialog_price_book_title">사용자 정의 자재 가격</string>
+    <string name="price_label_sheet">석고보드 ($)</string>
+    <string name="price_label_mud">4.5갤런 퍼티 버킷 ($)</string>
+    <string name="price_label_wood_stud">목재 스터드 ($)</string>
+    <string name="price_label_steel_stud">철제 스터드 ($)</string>
+    <string name="btn_save_prices">가격 저장</string>
 </resources>

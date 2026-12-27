@@ -31,9 +31,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
+import com.northfield.studsheet.R
 import com.northfield.studsheet.WorkbenchTab
 import com.northfield.studsheet.WorkbenchUiState
 import com.northfield.studsheet.ui.components.JobSwitcherDialog
@@ -158,13 +160,14 @@ private fun WorkbenchBottomBar(
 ) {
     NavigationBar {
         WorkbenchTab.entries.forEach { tab ->
+            val labelText = stringResource(labelResForTab(tab))
             NavigationBarItem(
                 selected = activeTab == tab,
                 onClick = { onSelectTab(tab) },
-                icon = { Icon(iconForTab(tab), contentDescription = tab.label) },
+                icon = { Icon(iconForTab(tab), contentDescription = labelText) },
                 label = {
                     Text(
-                        text = tab.label,
+                        text = labelText,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -182,16 +185,25 @@ private fun WorkbenchSideRail(
 ) {
     NavigationRail {
         WorkbenchTab.entries.forEach { tab ->
+            val labelText = stringResource(labelResForTab(tab))
             NavigationRailItem(
                 selected = activeTab == tab,
                 onClick = { onSelectTab(tab) },
-                icon = { Icon(iconForTab(tab), contentDescription = tab.label) },
-                label = { Text(tab.label) },
+                icon = { Icon(iconForTab(tab), contentDescription = labelText) },
+                label = { Text(labelText) },
                 modifier = Modifier.testTag("nav_tab_${tab.name}"),
             )
         }
     }
 }
+
+private fun labelResForTab(tab: WorkbenchTab): Int =
+    when (tab) {
+        WorkbenchTab.TAKEOFF -> R.string.tab_takeoff
+        WorkbenchTab.FRAMING -> R.string.tab_framing
+        WorkbenchTab.FINISH -> R.string.tab_finish
+        WorkbenchTab.PRO_HUB -> R.string.tab_pro_hub
+    }
 
 private fun iconForTab(tab: WorkbenchTab): ImageVector =
     when (tab) {
